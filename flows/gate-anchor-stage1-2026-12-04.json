@@ -1,0 +1,70 @@
+{
+  "experiment": "gate-anchor-stage1",
+  "date": "2026-12-04",
+  "builds_run": "2026-11-19 to 2026-12-04",
+  "rerun_date": "2026-12-06",
+  "kind": "harness review gate, not a demo flow",
+  "source": {
+    "repo": "private harness repo",
+    "note": "counts only; the readout's tables are printed by the experiment's own scripts from its committed state file, and a check mode confirms the readout matches them (exit 0 on 2026-12-07)"
+  },
+  "tasks_from": {
+    "benchmark": "SWE-rebench, July 2026 snapshot (Nebius)",
+    "url": "https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard",
+    "distributed_via": "https://hub.harborframework.com/datasets/ibragim-badertdinov/swe-rebench-07-2026",
+    "licence": "CC BY 4.0 for the dataset; each task's repository keeps its own licence",
+    "included_here": "counts only: no task text, no task id, no repository code, no diff, no reviewer output"
+  },
+  "question": "Do the harness's review gates (a review of the task's success criterion before any code, then reviewers and refuters after the build) make a coding agent resolve more real tasks than a plain build, and at what cost?",
+  "setup": {
+    "builder_model": "claude-sonnet-5-5, the same in both arms",
+    "tasks": 32,
+    "task_languages": { "python": 16, "typescript": 16 },
+    "builds_per_task_per_arm": 1,
+    "grader": "the task's own tests, run by the benchmark's verifier",
+    "counting": "a gated build that pushed no code is graded at its starting point and counts as unresolved",
+    "registered_test": "one-sided exact McNemar at 80 pairs; not run, because the run stopped at 32 pairs by a registered stop rule"
+  },
+  "result": {
+    "verdict": "no verdict: a stopped run gives estimates with intervals",
+    "plain_resolved": "19/32",
+    "gated_resolved": "12/32",
+    "gated_builds_ending_at_the_criterion_review": "13/32",
+    "gated_builds_that_pushed_no_code": "10/32, all counted unresolved",
+    "gated_minus_plain_points": -21.9,
+    "gated_minus_plain_exact_95_interval": "-36.5 to +3.1 (13 discordant pairs)",
+    "pairs": { "both_resolved": 9, "plain_only": 10, "gated_only": 3, "neither": 10 },
+    "plain_only_pairs_where_gated_pushed_no_code": "6/10",
+    "cost_gated_over_plain": "about 3 times"
+  },
+  "gate_as_detector_first_lane_run": {
+    "first_builds_failing_the_task_tests_refuted_or_halted": "8/10",
+    "first_builds_passing_the_task_tests_refuted_or_halted": "4/12"
+  },
+  "predictions_committed_before_the_first_build": {
+    "plain resolves 50 to 70 %": "held on the point estimate (59 %); the interval reaches outside",
+    "gated minus plain within 10 points either way": "failed",
+    "gated costs 6 to 12 times plain": "failed (about 3 times)",
+    "gate refutes or halts at least 1 in 3 failing first builds and at most 1 in 5 passing ones": "failed (first clause held, second did not)"
+  },
+  "where_the_gap_sits": {
+    "analysis_sentence": "The criterion pre-review cost the gated arm its builds: of the 10 pairs plain won, 6 are gated builds that ended at the pre-review having pushed nothing.",
+    "refuted_good_builds": "the 4 first builds the gate refuted although they passed the task's tests all still resolved at the graded head",
+    "status": "a reading after the data, not a registered test"
+  },
+  "rerun_of_halted_builds": {
+    "status": "exploratory count only: a different protocol from the 32 pairs (the criterion review still ran and was recorded, but could not halt). Not a corrected gain and not pooled with the pairs",
+    "builds": 10,
+    "resolved": "5/10 (Wilson 95 % 23.7 to 76.3 %)",
+    "their_plain_twins_resolved": "6/10",
+    "criterion_review_would_still_have_halted": "8/10",
+    "refutation_followed_by_a_lost_resolve": "1/10: refuters refuted a first head that the task's tests graded resolved, and the second head did not resolve. This is a counterexample to the sentence above that refuted good builds cost nothing; the plain twin did not resolve that task either"
+  },
+  "notes": [
+    "One build per arm per task, so run-to-run noise sits inside the pairs. The reviewers are the builder's own model family.",
+    "The snapshot's window ends at the builder's training cutoff: fresh, not guaranteed unseen.",
+    "The task's own environment ran emulated on one laptop; the slice leans away from suites that are slow or timing-sensitive there.",
+    "An automatic check flagged tool calls in 30 of 32 plain and 23 of 32 gated builds; all were inspected (mostly a build touching its own working files) and none named the task's solution or test files. In one run a reviewer reached the folder holding the task data; the data was moved before the later runs.",
+    "The registered test needs 80 pairs; detecting a gain of 5 to 7 points would take about 320 pairs."
+  ]
+}
