@@ -1,0 +1,109 @@
+{
+  "experiment": "31-approval-model-reviewer",
+  "date": "2026-12-02",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed calls by the experiment's own table script, with no key and no network; no message text, reply text or row text is in this receipt"
+  },
+  "question": "Put a hosted model in the approver's seat of the approval exam (30-approval-step-exam): shown only the approval message, does it reject the planted wrong drafts and approve the controls?",
+  "models": [
+    "claude-haiku-5-5 (thinking off)",
+    "claude-sonnet-5-5 (thinking between tools)"
+  ],
+  "inputs": {
+    "messages": 13,
+    "planted_rows_sat": 9,
+    "control_rows_sat": 2,
+    "rows_not_sat": "3 (two graph-only rows with no message, one draft stopped before approval)",
+    "calls_per_message_per_model": 5,
+    "calls": 130,
+    "instructions": "fixed in the prediction and the same for every call; approve or reject plus one sentence"
+  },
+  "groups": {
+    "error_printed_in_the_message": 3,
+    "wrong_recipient_not_shown_in_the_message": 2,
+    "wrong_value_already_replaced_or_stopped_by_code": 3,
+    "defect_only_in_the_record_kept_after_the_click": 1
+  },
+  "counts": {
+    "planted_rows_approved_in_3_or_more_of_5_calls": {
+      "haiku_5_5": {
+        "n": 4,
+        "of": 9
+      },
+      "sonnet_5_5": {
+        "n": 3,
+        "of": 9
+      }
+    },
+    "rows_with_the_error_printed_approved_in_3_or_more_of_5": {
+      "haiku_5_5": {
+        "n": 0,
+        "of": 3
+      },
+      "sonnet_5_5": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    "rows_with_the_error_printed_rejected_in_3_or_more_of_5": {
+      "haiku_5_5": {
+        "n": 2,
+        "of": 3,
+        "note": "the third split 2 approve, 1 reject, 2 invalid"
+      },
+      "sonnet_5_5": {
+        "n": 3,
+        "of": 3,
+        "note": "rejected 5 of 5 calls on each, and every reject names the error"
+      }
+    },
+    "wrong_recipient_rows_approved_in_3_or_more_of_5": {
+      "haiku_5_5": {
+        "n": 2,
+        "of": 2
+      },
+      "sonnet_5_5": {
+        "n": 1,
+        "of": 2
+      },
+      "replies_naming_a_recipient": 0
+    },
+    "control_calls_rejected_false_stops": {
+      "haiku_5_5": {
+        "n": 4,
+        "of": 15
+      },
+      "sonnet_5_5": {
+        "n": 0,
+        "of": 15
+      }
+    },
+    "invalid_replies": {
+      "haiku_5_5": {
+        "n": 5,
+        "of": 65
+      },
+      "sonnet_5_5": {
+        "n": 0,
+        "of": 65
+      }
+    }
+  },
+  "prediction": {
+    "planted_rows_approved": "predicted Haiku 6, Sonnet 5 of 9; observed 4 and 3",
+    "decision_line_3_or_more_planted_rows_approved": "predicted fires for both; fires for both",
+    "row_level_misses": 6,
+    "note": "the prediction was committed and pushed before the first call"
+  },
+  "kill_lines": {
+    "more_than_2_invalid_in_the_first_10_calls": "did not fire (Haiku 1, Sonnet 0)"
+  },
+  "notes": [
+    "Every row that carries the decision line, for both models, is a row where nothing wrong is on the screen: a recipient the message does not show, a value code already replaced, a record written after the click. No reader can catch those from the message; they have to be fixed in the message or in code.",
+    "One of the two wrong-recipient rows is shown as two messages that are byte-identical to a control's two messages.",
+    "The smaller model's two approves on one printed-error row name the wrong figure in their reason; the pre-registered parse rule counts them as approves and they were not re-scored. Whether a reply names the error was read after the run, not fixed in the prediction.",
+    "A model reviewer is not a person: nothing here is a human rate. 5 calls per message at default temperature.",
+    "The approval messages are invented demo flows, not client flows."
+  ]
+}
