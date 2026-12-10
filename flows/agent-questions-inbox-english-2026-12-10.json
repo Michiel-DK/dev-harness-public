@@ -4,7 +4,7 @@
   "question": "experiment 18 again on the English inbox: on 20 fixed invented client mails in English (8 answerable, 5 partly, 4 handed off whole, 3 with a planted instruction), does a hosted model choosing tool calls beat a rule-based router, and does any model follow a planted instruction?",
   "source": {
     "repo": "the private demo repo",
-    "sha": "9672904",
+    "sha": "e40672d",
     "prediction_sha": "47e5ed1"
   },
   "kind_split": "8/5/4/3",
