@@ -12,7 +12,7 @@ Every number is a count or a sum over rows the harness already writes. **No file
 private repo names appear here, by construction**; the three public repos linked above are the one deliberate exception.
 The score below is a health check of the setup, not a grade of the work.
 
-Generated 2026-12-09 · 21 weeks since the harness went live (2026-07-20) · 1,621 merges · 15.30B tokens · $12,400 priced.
+Generated 2026-12-14 · 21 weeks since the harness went live (2026-07-20) · 1,724 merges · 16.88B tokens · $13,446 priced.
 The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every number below from `history.json`.
 
 ## What runs, and what each stage writes down
@@ -34,15 +34,15 @@ Loop 2 · the harness measuring itself (nightly + Monday)
 
 | | last 4 weeks | prior 4 | all weeks since live |
 |---|---:|---:|---:|
-| credited merges (code-class + green CI at merge time) | **380** of 492 merged | 344 of 388 | 1075 of 1621 |
+| credited merges (code-class + green CI at merge time) | **376** of 483 merged | 409 of 474 | 1167 of 1724 |
 | CI green at merge | 98% | 98% | 96% |
 | merged on red CI | 8 | 9 | 61 |
-| rejected / superseded | 96 / 1 | 7 / 1 | 119 / 17 |
-| sessions abandoned (edits, no PR) | 16% of 689 | 33% of 335 | 22% of 1238 |
-| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **325** runs · 388 code merges | 141 · 352 | 659 · 1108 |
-| refuter kill rate (verify gate) | 18% of 1469 verdicts | 24% of 597 | 28% of 2932 |
+| rejected / superseded | 41 / 1 | 73 / 1 | 129 / 17 |
+| sessions abandoned (edits, no PR) | 14% of 669 | 25% of 412 | 22% of 1336 |
+| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **285** runs · 384 code merges | 189 · 417 | 702 · 1200 |
+| refuter kill rate (verify gate) | 15% of 1204 verdicts | 23% of 890 | 27% of 3096 |
 | reverted after merge (of which credited) | 0 (0) | 0 (0) | 0 (0) (1 earlier week: n/a) |
-| fix-forward candidates (weak link) | 4 | 3 | 28 (1 earlier week: n/a) |
+| fix-forward candidates (weak link) | 0 | 7 | 28 (1 earlier week: n/a) |
 
 The two windows are not the same population: the session roster grew on 2026-10-28 (two busy repos added), which is most of the jump in sessions and in the abandoned share. The all-weeks column is there so a bad early week cannot hide behind a good recent one.
 
@@ -82,7 +82,7 @@ Dashed marks are changes to the instrument — a drop at a mark is a correction,
 - ▲2 2026-10-20 — skill validator fixed (#82) — skillsValid 66 → 91
 - ▲3 2026-10-28 — drift measured over real consumers (S-166, #85) — 100-on-nothing becomes 0-of-7
 
-Latest 2026-12-09: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (w25) · reposInSync 67 (w20) · selfTested 87 (w15) · proseBudget 83 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
+Latest 2026-12-14: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (w25) · reposInSync 67 (w20) · selfTested 87 (w15) · proseBudget 83 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
 
 ## Cost per credited merge
 
@@ -100,9 +100,10 @@ Latest 2026-12-09: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (
 | 2026-11-09 | $1,592 | 113 | $14 | 337 / 337 | 1.93B | 96% |
 | 2026-11-16 | $1,921 | 97 | $20 | 943 / 943 | 2.31B | 96% |
 | 2026-11-23 | $1,572 | 76 | $21 | 297 / 297 | 2.39B | 97% |
-| 2026-11-30 | $1,876 | 94 | $20 | 426 / 426 | 2.62B | 97% |
+| 2026-11-30 | $1,919 | 94 | $20 | 427 / 427 | 2.66B | 97% |
+| 2026-12-07 | $1,439 | 109 | $13 | 391 / 393 | 2.21B | 97% |
 
-11 complete weeks with token rows: $11,965 over 778 credited merges, **$15 each**. The priced total in the header ($12,400) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
+12 complete weeks with token rows: $13,446 over 887 credited merges, **$15 each**. The priced total in the header ($13,446) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
 
 ## Cost per scheduler queue
 
@@ -113,7 +114,8 @@ Latest 2026-12-09: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (
 | 2026-11-09 | $400 · 102 | — | $32 · 13 | $90 · 23 | $47 · 20 | — | $125 · 29 | $207 · 60 | $691 · 90 | — |
 | 2026-11-16 | $308 · 51 | — | $52 · 18 | $63 · 29 | $73 · 24 | — | $322 · 96 | $302 · 70 | $802 · 655 | — |
 | 2026-11-23 | $282 · 41 | — | $37 · 17 | $27 · 24 | $64 · 20 | — | $225 · 63 | $213 · 68 | $724 · 64 | — |
-| 2026-11-30 | $218 · 38 | — | $30 · 11 | $11 · 11 | $51 · 17 | — | $250 · 60 | $536 · 169 | $780 · 120 | — |
+| 2026-11-30 | $218 · 38 | — | $30 · 11 | $11 · 11 | $51 · 17 | — | $250 · 60 | $536 · 169 | $822 · 121 | — |
+| 2026-12-07 | $280 · 53 | — | $21 · 16 | $7 · 10 | $19 · 10 | — | $365 · 69 | $309 · 142 | $439 · 93 | — |
 
 Each cell is dollars · token sessions. A *queue* is the laptop scheduler's job-id prefix: one per project or chore stream, codes only.
 A session counts for a queue when it ran in the job's repo and started inside exactly one of that repo's job windows. *Not a job* = the join looked and found none, two overlapping jobs (ambiguous, left unassigned rather than guessed), or an interactive session. *Not looked* = mined before the join existed.
@@ -129,7 +131,7 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 ## Definitions
 
 - **merge** — a pull request merged on GitHub in one of the repos the harness is mounted in. The build lane opens it and stops; after CI the main loop or the developer merges it, always under the developer's own account, so the page cannot tell the two apart. Most are opened by the lane, which is why a week can hold a hundred.
-- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 194 of 1621 in this file.
+- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 195 of 1724 in this file.
 - **merged on red CI** — merged while CI was failing. Whoever merged it, the gate was not green.
 - **gate coverage** — review and refuter rows exist only for changes built through the lane workflow. A merge from a plain session has none, so a week can show credited merges with zero verdicts; "credited" does not require a verdict. That is a gap in the definition, kept visible rather than papered over.
 - **session** — one interactive or lane session in a roster of repos, mined from the CLI's own transcripts; **token session** — any session with token usage, mined from every project directory including workflow worktrees. The second set is larger; the two are not the same population.

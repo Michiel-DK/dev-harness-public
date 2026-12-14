@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09",
+  "generated": "2026-12-14",
   "since": "2026-07-20",
   "baseline": {
     "weeks": 25,
@@ -1861,20 +1861,20 @@
       "reviews": 112,
       "sound": 53,
       "gated_runs": 87,
-      "token_sessions": 426,
-      "tokens": 2615170680,
-      "cache_read": 2526442002,
-      "cost_usd": 1876.4,
-      "costed": 426,
+      "token_sessions": 427,
+      "tokens": 2657577486,
+      "cache_read": 2566702650,
+      "cost_usd": 1918.56,
+      "costed": 427,
       "parts": {
-        "shell": 1914762367,
-        "edits": 101754681,
-        "reads": 63183924,
+        "shell": 1928996079,
+        "edits": 103120013,
+        "reads": 64600634,
         "loops": 21206738,
-        "verify": 28441191,
-        "agents": 274689815,
-        "workflow_skills": 13226654,
-        "text": 197905310
+        "verify": 28817258,
+        "agents": 293909596,
+        "workflow_skills": 13308994,
+        "text": 203618174
       },
       "queues": {
         "ra": {
@@ -1923,9 +1923,9 @@
           "cost_usd": 535.97
         },
         "unattributed": {
-          "sessions": 120,
-          "tokens": 1167749390,
-          "cost_usd": 779.78
+          "sessions": 121,
+          "tokens": 1210156196,
+          "cost_usd": 821.94
         },
         "not_looked": {
           "sessions": 0,
@@ -1936,47 +1936,47 @@
     },
     {
       "week": "2026-12-07",
-      "merges": 22,
-      "credited": 17,
-      "green": 22,
-      "rejected": 1,
+      "merges": 125,
+      "credited": 109,
+      "green": 125,
+      "rejected": 11,
       "superseded": 0,
       "merged_on_red": 0,
-      "code": 17,
-      "docs": 5,
-      "other": 0,
+      "code": 109,
+      "docs": 15,
+      "other": 1,
       "reverted": 0,
       "reverted_credited": 0,
       "fix_forward": 0,
-      "sessions": 32,
-      "pr_opened": 21,
-      "abandoned": 7,
-      "tool_errors": 42,
-      "verdicts": 48,
-      "refuted": 2,
-      "reviews": 11,
-      "sound": 8,
-      "gated_runs": 10,
-      "token_sessions": 113,
-      "tokens": 673839560,
-      "cache_read": 652797173,
-      "cost_usd": 435.17,
-      "costed": 113,
+      "sessions": 130,
+      "pr_opened": 81,
+      "abandoned": 19,
+      "tool_errors": 178,
+      "verdicts": 212,
+      "refuted": 16,
+      "reviews": 35,
+      "sound": 26,
+      "gated_runs": 53,
+      "token_sessions": 393,
+      "tokens": 2211779339,
+      "cache_read": 2135824427,
+      "cost_usd": 1438.88,
+      "costed": 391,
       "parts": {
-        "shell": 523819005,
-        "edits": 25821754,
-        "reads": 14747687,
-        "loops": 6234679,
-        "verify": 3012108,
-        "agents": 70332966,
-        "workflow_skills": 3907415,
-        "text": 25963946
+        "shell": 1658735926,
+        "edits": 93982748,
+        "reads": 55372658,
+        "loops": 19052475,
+        "verify": 17389318,
+        "agents": 211189976,
+        "workflow_skills": 11562744,
+        "text": 144493494
       },
       "queues": {
         "ra": {
-          "sessions": 9,
-          "tokens": 123088015,
-          "cost_usd": 75.62
+          "sessions": 53,
+          "tokens": 461939632,
+          "cost_usd": 279.86
         },
         "mi": {
           "sessions": 0,
@@ -1984,14 +1984,14 @@
           "cost_usd": 0
         },
         "site": {
-          "sessions": 5,
-          "tokens": 10073677,
-          "cost_usd": 8.29
+          "sessions": 16,
+          "tokens": 30181010,
+          "cost_usd": 21.1
         },
         "as": {
-          "sessions": 4,
-          "tokens": 6595770,
-          "cost_usd": 4.89
+          "sessions": 10,
+          "tokens": 9984529,
+          "cost_usd": 6.64
         },
         "wr": {
           "sessions": 0,
@@ -1999,9 +1999,9 @@
           "cost_usd": 0
         },
         "rd": {
-          "sessions": 5,
-          "tokens": 52905931,
-          "cost_usd": 16.75
+          "sessions": 10,
+          "tokens": 57229760,
+          "cost_usd": 18.55
         },
         "hr": {
           "sessions": 0,
@@ -2009,19 +2009,19 @@
           "cost_usd": 0
         },
         "lab": {
-          "sessions": 15,
-          "tokens": 160130548,
-          "cost_usd": 88.47
+          "sessions": 69,
+          "tokens": 569786087,
+          "cost_usd": 365.47
         },
         "other": {
-          "sessions": 46,
-          "tokens": 214040370,
-          "cost_usd": 163.45
+          "sessions": 142,
+          "tokens": 429095171,
+          "cost_usd": 308.71
         },
         "unattributed": {
-          "sessions": 29,
-          "tokens": 107005249,
-          "cost_usd": 77.7
+          "sessions": 93,
+          "tokens": 653563150,
+          "cost_usd": 438.55
         },
         "not_looked": {
           "sessions": 0,
@@ -2399,6 +2399,45 @@
       },
       "consumers_checked": 4,
       "consumers_drifting": 0
+    },
+    {
+      "date": "2026-12-14",
+      "score": 79,
+      "grade": "B",
+      "dims": {
+        "skillsValid": {
+          "weight": 25,
+          "active": true,
+          "score": 65
+        },
+        "triggersRouting": {
+          "weight": 25,
+          "active": true,
+          "score": 98
+        },
+        "reposInSync": {
+          "weight": 20,
+          "active": true,
+          "score": 67
+        },
+        "selfTested": {
+          "weight": 15,
+          "active": true,
+          "score": 87
+        },
+        "proseBudget": {
+          "weight": 10,
+          "active": true,
+          "score": 83
+        },
+        "mcpSurface": {
+          "weight": 15,
+          "active": false,
+          "score": null
+        }
+      },
+      "consumers_checked": 4,
+      "consumers_drifting": 0
     }
   ],
   "instrument_changes": [
@@ -2599,9 +2638,9 @@
   },
   "totals": {
     "weeks": 21,
-    "merges": 1621,
-    "credited": 1075,
-    "cost_usd": 12399.75,
-    "tokens": 15302924187
+    "merges": 1724,
+    "credited": 1167,
+    "cost_usd": 13445.62,
+    "tokens": 16883270772
   }
 }
