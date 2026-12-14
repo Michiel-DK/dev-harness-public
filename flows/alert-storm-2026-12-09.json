@@ -1,0 +1,76 @@
+{
+  "experiment": "alert-storm",
+  "date": "2026-12-09",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed replay records by the experiment's own check script; no alert text, error text or flow name is in this receipt"
+  },
+  "question": "n8n's Automation Handbook (\"Error triage\", section \"Repeated alerts\", read 9 Dec 2026) gives deterministic rules for repeated alerts: a fingerprint per failure, a one-line reply for a repeat, one storm message and a mute when a flow fails often. Replayed in plain JavaScript over our own failure payloads with synthetic timestamps: what would a person receive, and does the fingerprint merge two different failures or split two repeats of one failure?",
+  "method": {
+    "n8n_run": "none; the rules were rewritten in plain JavaScript from the handbook page, which gives no code; no model call",
+    "timestamps": "synthetic, on a 5-minute grid",
+    "open_readings": "the page leaves the instance, the text normalisation, the window edges and which rows count toward a storm open; each was fixed in a prediction file committed before the rules, the replay or any record"
+  },
+  "inputs": {
+    "payloads": 40,
+    "payloads_from_run_records": 36,
+    "payloads_from_run_records_source": "the failed runs of alerts-production-mode (alerts-production-mode-2026-12-04.json), three runs each on n8n 2.47.7 and 3.4.4, each message held to the alert the running error alert wrote",
+    "payloads_fabricated": 4,
+    "distinct_planted_failures": 9,
+    "sequences": 5,
+    "sequences_fabricated": 1,
+    "kind": "invented demo flows and planted failures, not client flows or real data"
+  },
+  "counts": {
+    "one_flow_failing_every_5_minutes_for_an_hour": {
+      "failures": 12,
+      "full_alerts_from_the_demo_as_it_is": 12,
+      "messages_under_the_rules": 4,
+      "messages_detail": "the first full alert, a one-line reply to it, a storm message that mentions the team, a second storm message, without a mention, once the half-hour mute has ended",
+      "team_mentions": 1,
+      "messages_under_the_other_reading": 6,
+      "note": "12 full alerts is the baseline, not a measurement: the demo keeps no state and sends one alert per failure. 4 is the main reading (every row counts toward the storm); with muted rows not counted it is 6"
+    },
+    "second_failure_starting_during_the_storm": {
+      "failures": 16,
+      "messages_under_the_rules": 4,
+      "planted_failures_that_never_got_an_alert_of_their_own": 1,
+      "note": "the mute is per flow, so a different failure of the same flow that starts during the storm is seen only by opening the storm"
+    },
+    "false_merges_two_different_failures_one_fingerprint": {
+      "n": 0,
+      "of_pairs": 773,
+      "note": "the five sequences and a survey of all 40 payloads"
+    },
+    "false_splits_one_failure_two_fingerprints": {
+      "n": 0,
+      "of_pairs": 268
+    },
+    "same_planted_failure_on_n8n_2_and_n8n_3_split": {
+      "n": 0,
+      "of_pairs": 54
+    },
+    "planted_failure_pairs_merged": {
+      "n": 0,
+      "of": 36,
+      "note": "one pair has the same text in two different flows and is kept apart only by the flow id"
+    }
+  },
+  "known_merge_outside_the_count": "in the unit tests, the same error text at two different steps of one flow gets one fingerprint, because the error message does not carry the step name; adding the step name to the fingerprint text would keep them apart",
+  "prediction": {
+    "rows_held": {
+      "n": 11,
+      "of": 11
+    },
+    "note": "the prediction was committed before the rules, the replay or any record; both readings of the storm count were predicted"
+  },
+  "kill_lines": {
+    "two_planted_failures_of_one_flow_with_the_same_normalised_text": "did not fire"
+  },
+  "notes": [
+    "This is a replay of written rules, not a run of n8n and not a real night: no message travelled, and the timestamps are made up.",
+    "None of our messages carries a url, a uuid or a long number, so those normalisation steps are covered only by unit tests.",
+    "The demo's error alert was not changed. Adding the rules there needs state between runs, which it does not keep today.",
+    "One sequence and 4 of the 40 payloads are fabricated and labelled so in the source."
+  ]
+}
