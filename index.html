@@ -152,7 +152,7 @@
 
   <section id="score">
     <h2><a href="#score">Harness score over time</a></h2>
-    <p class="sub">A weighted roll-up over four structural checks. Hollow points were reconstructed by re-running the scorecard at past commits and are plotted as the instrument scored them then, including a drift dimension that scored 100 on zero consumers; filled points are live runs, Mondays from now on. Dashed lines mark changes to the measuring stick itself: a drop at a mark is a correction, not decay.</p>
+    <p class="sub">A weighted roll-up over five structural checks (the fifth, a line budget on the files every session reads, since 2026-11-09). Hollow points were reconstructed by re-running the scorecard at past commits and are plotted as the instrument scored them then, including a drift dimension that scored 100 on zero consumers; filled points are live runs, about one a week. Dashed lines mark changes to the measuring stick itself: a drop at a mark is a correction, not decay.</p>
     <div class="chart"><canvas id="c-score" aria-label="Harness score per run with instrument-change markers" role="img"></canvas></div>
     <div class="legend" id="lg-score"></div>
     <details><summary>Table</summary><div id="t-score"></div></details>
@@ -315,7 +315,7 @@
       } } } },
     plugins: [markerPlugin],
   });
-  legend($('lg-score'), [[S[0], 'live Monday run'], [css('--surface') + ';border:2px solid ' + S[0], 'reconstructed from a past commit']]);
+  legend($('lg-score'), [[S[0], 'live run'], [css('--surface') + ';border:2px solid ' + S[0], 'reconstructed from a past commit']]);
   $('lg-score').innerHTML += H.instrument_changes.map((m, i) => `<span>▲ ${i + 1} ${m.date}: ${m.label}</span>`).join('');
   table($('t-score'), ['date', 'score', 'grade', 'kind', 'consumers checked', 'drifting'],
     H.scores.map(s => [s.date, s.score, s.grade, s.reconstructed ? 'reconstructed' : 'live', s.consumers_checked ?? '—', s.consumers_drifting ?? '—']));
