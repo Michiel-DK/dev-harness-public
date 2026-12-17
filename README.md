@@ -9,11 +9,12 @@ plan, build, get reviewed by other agents, get attacked by an agent whose only j
 merge. This page is the weekly scorecard of one such harness, run by one developer across their own projects.
 It shows what got shipped, what it cost, how often the gate caught something, and how healthy the setup itself is.
 Every number is a count or a sum over rows the harness already writes. **No file paths, prompts, transcripts or
-private repo names appear here, by construction**; the three public repos linked above are the one deliberate exception.
+private repo names appear on this page or in the files it is drawn from, by construction**; the three public repos linked above are the one deliberate exception.
+The `flows/` folder is separate: its result files are added by hand, not by this page's writer, and some of them name the private repo their numbers come from.
 The score below is a health check of the setup, not a grade of the work.
 
 Generated 2026-12-14 · 21 weeks since the harness went live (2026-07-20) · 1,724 merges · 16.88B tokens · $13,446 priced.
-The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every number below from `history.json`.
+The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every headline number below from `history.json`.
 
 ## What runs, and what each stage writes down
 
@@ -74,8 +75,9 @@ The two windows are not the same population: the session roster grew on 2026-10-
 
 ![score over time](score.svg)
 
-A weighted roll-up over four structural checks (skills validate, routing fires, consumers sit at the pin, self-tests pass).
-Hollow points were reconstructed by re-running the scorecard at past commits; filled points are live runs (Mondays from now on).
+A weighted roll-up over five structural checks (skills validate, routing fires, consumers sit at the pin, self-tests pass, the files every session reads stay within their line budget).
+The fifth has been scored since 2026-11-09. It has no mark below: it scored 100 on its first run, so the drop on that date is consumers off the pin, not the instrument.
+Hollow points were reconstructed by re-running the scorecard at past commits; filled points are live runs, about one a week.
 Dashed marks are changes to the instrument — a drop at a mark is a correction, not decay:
 
 - ▲1 2026-08-25 — scorecard first wired (4 of 5 dimensions; drift scored on zero consumers)
@@ -103,7 +105,7 @@ Latest 2026-12-14: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (
 | 2026-11-30 | $1,919 | 94 | $20 | 427 / 427 | 2.66B | 97% |
 | 2026-12-07 | $1,439 | 109 | $13 | 391 / 393 | 2.21B | 97% |
 
-12 complete weeks with token rows: $13,446 over 887 credited merges, **$15 each**. The priced total in the header ($13,446) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
+12 complete weeks with token rows: $13,446 over 887 credited merges, **$15 each**. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
 
 ## Cost per scheduler queue
 
@@ -143,11 +145,12 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 
 ## Limits, stated
 
-- One developer, one harness, a few months of rows. One controlled comparison exists (the built-twice table above), on easy tasks only: nothing here says what the weekly numbers would be without the harness.
+- One developer, one harness, a few months of rows. Two controlled comparisons exist, neither with a verdict: the built-twice table above, on easy tasks only, and a run on real coding tasks that stopped at 32 of a registered 80 pairs (plain 19/32 resolved, gated 12/32; row gate-anchor-stage1 in [`flows/RESULTS.md`](flows/RESULTS.md)). Nothing here says what the weekly numbers would be without the harness.
 - The three linked repos are public snapshots of work built through the harness; most merges counted here happened in repos that stay private.
 - Before the harness went live, the same repos had 1609 merges over 25 weeks (2026-01-19 to 2026-07-13): 93% green at merge, 110 merged on red. No build lane, no gate, partly different repos — not a control arm, shown so the cut at 2026-07-20 is visible rather than hidden.
 - The badge and the latest score point are the last published run. The number can move between runs (it did on 2026-10-28, see TRACE.md); the next Monday run publishes the new one.
 - The score measures structure, not outcomes. The outcome numbers stop at merge time.
+- The "reverted after merge" and "fix-forward candidates" rows are known to under-count: the detector last wrote a row on 2026-11-13, so later weeks show 0 without having been looked at, and it misses a revert written by hand (no GitHub revert stamp, no `Revert "<title>"` title).
 - Token history begins when transcript mining started; earlier sessions are gone.
 
 ## Files
@@ -158,9 +161,11 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 | `index.html` | the interactive page (hover, table views, dark mode) |
 | `badge.json` | shields.io endpoint with the latest grade |
 | `score.svg`, `cost.svg`, `parts.svg` | the charts above, rendered by the writer — no JS |
-| `verify.js` | re-derives every number on this page from `history.json`; run `node verify.js` |
+| `verify.js` | re-derives every headline number on this page from `history.json`; run `node verify.js` |
 | `TRACE.md` | one harness change followed from observation to grade |
 | `FAILURES.md` | a refuter kill, a prediction that failed and fired its own kill clause, the nine-week vacuous score |
+| `flows/` | result files of experiments, most of them on demo automation flows; counts only, added by hand, not rendered by the writer and not covered by `verify.js` |
+| `flows/README.md`, `flows/RESULTS.md` | what the files in `flows/` hold, and one row per experiment |
 
 Generated after the Monday digest by a writer that lives in the private harness repo, so its redaction tests cannot be checked from here.
 What can be checked: every number on this page re-derives from `history.json`. No field in that file carries a path, a repo name, a prompt or a transcript; the only prose is the note on each score point and the label on each instrument change.
