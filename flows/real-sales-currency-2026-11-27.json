@@ -1,0 +1,205 @@
+{
+  "experiment": "28-real-sales-currency",
+  "date": "2026-11-27",
+  "before_files": "2026-11-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed result files by the experiment check script"
+  },
+  "question": "On the same two years of a UK-based retailer's real sales (in sterling) as experiment 20 (312 country-month rows, 936 sentences), every monthly-report revenue sentence printed a euro sign for sterling and none of the checks saw it. Does a currency check catch all of them without false fails on the invented fixtures, and after a currency setting in the flow, how many sentences pass all ten checks? The check ran in the replay beside the flow's own checks; it is not yet inside the exported workflow's check node.",
+  "dataset": {
+    "name": "Online Retail II",
+    "attribution": "Online Retail II, UCI Machine Learning Repository, CC BY 4.0, Daqing Chen",
+    "licence": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "file": "online_retail_II.xlsx",
+    "file_sha256": "sha256:bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "lines": 1067371,
+    "currency": "GBP"
+  },
+  "derived": {
+    "rows": 312,
+    "sentences_per_arm": 936,
+    "revenue_sentences_per_arm": 312
+  },
+  "checks": {
+    "seven": "the seven sentence checks",
+    "nine": "the seven + items + dates",
+    "ten": "the nine + currency (new)"
+  },
+  "monthly_report": {
+    "template": {
+      "passes": [
+        {
+          "pass": 1,
+          "before": {
+            "seven_checks_pass": 936,
+            "nine_checks_pass": 624,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 312
+          },
+          "after": {
+            "seven_checks_pass": 936,
+            "ten_checks_pass": 936,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        }
+      ],
+      "model": "template (fixed text, no model)"
+    },
+    "haiku-v2": {
+      "passes": [
+        {
+          "pass": 1,
+          "before": {
+            "seven_checks_pass": 788,
+            "nine_checks_pass": 519,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 269
+          },
+          "after": {
+            "seven_checks_pass": 785,
+            "ten_checks_pass": 784,
+            "wrong_sign": 1,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 1,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        },
+        {
+          "pass": 2,
+          "before": {
+            "seven_checks_pass": 778,
+            "nine_checks_pass": 501,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 277
+          },
+          "after": {
+            "seven_checks_pass": 796,
+            "ten_checks_pass": 796,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        },
+        {
+          "pass": 3,
+          "before": {
+            "seven_checks_pass": 788,
+            "nine_checks_pass": 515,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 273
+          },
+          "after": {
+            "seven_checks_pass": 782,
+            "ten_checks_pass": 782,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        }
+      ],
+      "model": "claude-haiku-5-5, prompt v2"
+    },
+    "e2b": {
+      "passes": [
+        {
+          "pass": 1,
+          "before": {
+            "seven_checks_pass": 14,
+            "nine_checks_pass": 14,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 0
+          },
+          "after": {
+            "seven_checks_pass": 14,
+            "ten_checks_pass": 14,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        },
+        {
+          "pass": 2,
+          "before": {
+            "seven_checks_pass": 14,
+            "nine_checks_pass": 14,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 0
+          },
+          "after": {
+            "seven_checks_pass": 14,
+            "ten_checks_pass": 14,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        },
+        {
+          "pass": 3,
+          "before": {
+            "seven_checks_pass": 14,
+            "nine_checks_pass": 14,
+            "wrong_sign": 312,
+            "no_sign": 0,
+            "wrong_sign_passing_seven": 0
+          },
+          "after": {
+            "seven_checks_pass": 14,
+            "ten_checks_pass": 14,
+            "wrong_sign": 0,
+            "no_sign": 0,
+            "revenue_sentences_euro_sign": 0,
+            "revenue_sentences_pound_sign": 312,
+            "wrong_sign_passing_seven": 0
+          }
+        }
+      ],
+      "model": "gemma4:e2b stock, digest 7fbdbf8f5e45"
+    }
+  },
+  "invented_fixtures_currency_eur": {
+    "runs": 7,
+    "drafted_sentences": 1043,
+    "money_sentences": 259,
+    "wrong_sign": 0,
+    "no_sign": 0,
+    "false_fails": 0
+  },
+  "alert": {
+    "texts": 154,
+    "before_euro_sign": 149,
+    "before_currency_check_red": 149,
+    "after_pound_sign": 149,
+    "after_euro_sign": 0,
+    "after_currency_check_red": 0,
+    "fires_before": 131,
+    "fires_after": 131
+  },
+  "notes": [
+    "Before = the stored 26 Nov outputs graded again with the new check; nothing was re-drafted. After = a fresh run on 27 Nov with the currency set to GBP. The template is fixed text, so its before and after are the same sentences except the sign; the model arms are new drafts, so their seven-check counts move by sampling, not by the fix.",
+    "One Haiku sentence after the fix (pass 1) writes the euro while narrating its own checking over several lines; it also carries the pound sign, so it is counted in both sign columns, and it already fails the seven checks.",
+    "Where the check runs: the currency setting is in the flow; the currency check ran in the replay beside the flow's own checks and is not yet inside the exported workflow's check node, so the flow as exported does not yet stop a wrong sign by itself.",
+    "The sentences were written in Dutch, the demo language at the time of the run.",
+    "The dataset is public and likely in model training data; each sentence is checked against its own row, so recall cannot raise a pass."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "experiment": "30-approval-step-exam",
+  "date": "2026-11-29",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; the exam runs in that repo's test suite and asserts every verdict; no case text, held-out row or planted draft is in this receipt"
+  },
+  "question": "When a demo flow's approval step shows a person a well-formed wrong draft, does the approval message (code only, no model) give that person what they need to stop it: who it goes to, the evidence behind each figure, a warning when a check failed, where free text came from, and a record of the click? Plus one check that nothing is written before the click.",
+  "scope": {
+    "approval_messages": 5,
+    "with_a_planted_wrong_draft": 4,
+    "with_a_control_only": 1,
+    "graph_check_on_a_sixth_flow": 1,
+    "rows": 14,
+    "language": "English approval messages only; the Dutch ones were not measured"
+  },
+  "exam": {
+    "green": {
+      "n": 4,
+      "of": 14
+    },
+    "train": {
+      "n": 1,
+      "of": 6
+    },
+    "held_out": {
+      "n": 3,
+      "of": 8
+    },
+    "controls_green": {
+      "n": 3,
+      "of": 3
+    },
+    "verdicts": {
+      "pass": 4,
+      "fail": 9,
+      "stopped-before-approval": 1
+    }
+  },
+  "flows_letting_a_wrong_draft_through_on_at_least_one_measure": {
+    "n": 4,
+    "of": 4,
+    "before_fixes": "4 of 4",
+    "after_four_fixes": "4 of 4"
+  },
+  "planted_wrong_drafts_stopped_before_approval": {
+    "before_fixes": 0,
+    "after_four_fixes": 1
+  },
+  "prediction": {
+    "predicted": "EXAM 4 of 14 green (train 1/6, held-out 3/8)",
+    "rows_as_predicted": "14 of 14",
+    "note": "the prediction was committed before any check existed"
+  },
+  "kill_lines": {
+    "named_rows_all_pass": "does not fire (all 10 rows it names failed)",
+    "most_plants_stopped_before_approval": "does not fire (0 of 9 before the fixes)",
+    "a_control_fails": "does not fire (3 of 3 controls green, no check edited)"
+  },
+  "notes": [
+    "Green before and after: the 3 controls and 1 planted row whose message shows the evidence beside the figure, so the wrong figure is visible to the approver.",
+    "After four fixes to the demo flows the exam line is the same. One planted draft is now stopped before it reaches the approver, but its flow still lets two other planted drafts through, so all four flows still let a wrong draft through on at least one measure. In one flow a new warning line exists but the exam's adapter does not read it yet; that flow still counts through two other measures.",
+    "The held-out split was not fully blind: a folder note restated the held-out plants before the run. Only the case files were unseen.",
+    "Measured by code on the committed demo fixtures; the five approval messages are invented demo flows, not client flows."
+  ]
+}

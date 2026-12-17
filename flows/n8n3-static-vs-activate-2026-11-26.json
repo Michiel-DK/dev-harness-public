@@ -1,0 +1,80 @@
+{
+  "experiment": "n8n3-static-vs-activate",
+  "date": "2026-11-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed rows by the experiment's own check script"
+  },
+  "question": "For 20 public n8n community templates (10 our static scan says break on n8n 3, 10 it says are ready), does importing and activating each one without credentials on n8n 3 and on n8n 2 agree with the scan?",
+  "images": [
+    {
+      "version": "3.4.1",
+      "channel": "prerelease",
+      "digest": "sha256:95f4fabd308669b35761ccf5b0d0a63526da06135e7e44d19d14694dbfd340be"
+    },
+    {
+      "version": "2.49.7",
+      "channel": "stable",
+      "digest": "sha256:17a3e5a8c5e2a7440cc757f5392d57b50eefdfd46eac4532a7dea9bf2735d9ae"
+    }
+  ],
+  "sample": {
+    "pool_ids": 14358,
+    "scanned": 196,
+    "static_breaks": 10,
+    "static_ready": 134,
+    "static_unknown": 52,
+    "taken": {
+      "breaks": 10,
+      "ready": 10
+    }
+  },
+  "counts": {
+    "static_breaks_runtime_runs": {
+      "n": 0,
+      "of": 10
+    },
+    "static_ready_runtime_breaks": {
+      "n": 0,
+      "of": 10
+    },
+    "no_runtime_verdict": {
+      "n": 18,
+      "of": 20
+    },
+    "agreement_where_a_verdict_exists": {
+      "n": 2,
+      "of": 2
+    },
+    "no_verdict_reasons": {
+      "node configuration issues": 2,
+      "credential reference": 13,
+      "malformed template": 1,
+      "unrecognized node type": 1,
+      "no trigger node": 1
+    },
+    "templates_with_a_verdict": [
+      18896,
+      5032
+    ],
+    "static_breaks_where_n8n3_names_the_same_node": {
+      "n": 6,
+      "of": 10
+    }
+  },
+  "prediction": {
+    "predicted": "1 / 0 / 14",
+    "observed": "0 / 0 / 18",
+    "note": "not refuted under its own clause; the instrument was blinder than predicted"
+  },
+  "kill_lines": {
+    "no_disagreements": "condition met (0 disagreements), but out of 2 verdicts: it says nothing about how often the scan is wrong",
+    "more_than_10_without_verdict": "fired (18 of 20): import-and-activate without credentials is not an instrument for this question"
+  },
+  "notes": [
+    "Activation without credentials is the method, not the whole cause: of the 18 templates with no runtime verdict, 13 stop on a credential reference; the others on node configuration (2), a malformed template (1, a duplicate node name), a node type neither image knows (1) and no trigger node (1).",
+    "Import and activation are not execution. 20 templates are a first look, not a rate. 3.4.1 was a prerelease on the run day; there was no 3.x stable.",
+    "Both images ran with deprecated nodes allowed, so the pair differs only by version; n8n 2 as shipped gave no verdict on 18 of 20 too.",
+    "The template ids are from the public n8n template library; no template file is in this receipt."
+  ]
+}

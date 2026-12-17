@@ -1,7 +1,7 @@
 # Flow replays and experiments
 
 Result files, counts only: no input value, no draft, no prompt. Most are on the demo business flows (built on invented
-inputs, no client's); one row (20-real-sales-data) is on a public dataset, Online Retail II (UCI, CC BY 4.0); two rows in the experiment table are marked as not a demo flow. Nothing here can be re-run
+inputs, no client's); two rows (20-real-sales-data, 28-real-sales-currency) are on a public dataset, Online Retail II (UCI, CC BY 4.0); three rows in the experiment table are marked as not a demo flow. Nothing here can be re-run
 from this repository: the inputs and the code are in private repos.
 
 **One replay file,** `replays-2026-11-08.json`: the demo flows replayed offline from their saved inputs on that day, written

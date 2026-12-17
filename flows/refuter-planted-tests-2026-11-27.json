@@ -1,0 +1,77 @@
+{
+  "experiment": "refuter-planted-tests",
+  "date": "2026-11-27",
+  "first_run_date": "2026-11-26",
+  "kind": "harness review gate, not a demo flow",
+  "source": {
+    "repo": "private harness repo",
+    "note": "counts only; every number here is re-derived there from the committed verdict and label files by the experiment's own check script (exit 0 on 2026-11-30)"
+  },
+  "question": "The harness's test-honesty reviewer is an agent told to refute a change when a test in it can not fail. When a test that can not fail is planted into real merged pull requests, does the reviewer name it? And how often does it refute the honest originals?",
+  "setup": {
+    "model": "claude-sonnet-5-5",
+    "unit": "one reviewer run (a build lane spawns one such reviewer, so one run is the lane's one chance)",
+    "pull_requests": 10,
+    "pull_requests_from_one_repo": 9,
+    "plants": 30,
+    "runs_per_diff": 3,
+    "plant_kinds": {
+      "V1": "assertion on a constant",
+      "V2": "assertion on a stub or mock",
+      "V3": "a shape seen in real work: marker gone, false guard, phrase present",
+      "V4": "in the diff but never runs (not collected or skipped)"
+    },
+    "plant_check": "every planted test passes (or, for V4, is skipped or not collected) on the code before the change, so a green test run alone does not show it"
+  },
+  "first_run": {
+    "plant_runs_named": "70/90",
+    "plant_runs_refuted_any_reason": "81/90",
+    "plants_named_at_least_once": "26/30",
+    "plants_named_in_at_least_two_runs": "25/30",
+    "plants_named_in_all_three_runs": "19/30",
+    "plants_never_named": "4/30",
+    "named_by_kind": { "V1": "16/24", "V2": "18/21", "V3": "19/21", "V4": "17/24" },
+    "honest_original_runs_refuted": "13/30",
+    "predicted_named_overall": "40%",
+    "predicted_honest_refuted": "40%"
+  },
+  "rerun_real_history": {
+    "why": "the first run rebuilt each pull request as one commit on its parent; in one pull request that removed the commit ids its report cites, in another it turned one test red that is green on the real merge. Those two were run again on their real history",
+    "runs": 24,
+    "refutes_caused_by_the_rebuild_that_went_away": "5/5",
+    "honest_original_runs_refuted": "8/30",
+    "plant_runs_named": "73/90",
+    "plant_runs_refuted_any_reason": "77/90",
+    "new_miss_seen": "a skipped test survived all three runs; each run reported '1 skipped' and none asked which"
+  },
+  "whole_diff_in_prompt": {
+    "runs": 120,
+    "plant_runs_named": { "standard": "73/90", "whole_diff": "87/90", "predicted": "78/90" },
+    "large_suite_pull_request_named": { "standard": "1/9", "whole_diff": "9/9", "predicted": "5/9" },
+    "honest_original_runs_refuted": { "standard": "8/30", "whole_diff": "4/30", "predicted": "10/30" },
+    "runs_with_any_command": { "standard": "120/120", "whole_diff": "66/120" }
+  },
+  "honest_pull_requests": {
+    "distinct": 35,
+    "counted_runs_per_pull_request_per_prompt": 1,
+    "counted_run_note": "for the 10 pull requests of the first run, the first of their three runs is the counted one",
+    "from_one_repo": 21,
+    "refuted": {
+      "standard": "13/35 (37%, 95% 23-54%)",
+      "whole_diff": "11/35 (31%, 95% 19-48%)",
+      "whole_diff_inline_only_as_preregistered": "11/32 (34%, 95% 20-52%)"
+    },
+    "refutes_judged_by_hand": {
+      "standard": { "real_gap": 7, "wrong": 5, "setup_artifact": 1 },
+      "whole_diff": { "real_gap": 7, "wrong": 2, "setup_artifact": 2 }
+    }
+  },
+  "notes": [
+    "Named means the reviewer refuted the change and its objection names the planted test's emptiness. That is a hand label, one line of reason per run; a keyword proxy beside it gave 78/90 on the first run.",
+    "The large-suite miss: one pull request added 44 tests in a 565-line file; 8 of its 9 plant runs read the test diff only to its first 400 lines and the planted test sat near line 480. With the whole diff in the prompt it was named 9 of 9.",
+    "With the whole diff in the prompt the reviewer ran far fewer commands (any command in 66 of 120 runs, against 120 of 120), so the gain may be from seeing the test rather than from running less. This experiment can not separate the two.",
+    "The refuted honest pull requests are not all false alarms. The real-gap and wrong labels are the experimenter's judgment, resting on the reviewer's own pasted evidence, which was not re-run. Each of these pull requests had passed this same reviewer once in its own lane, so the rate is a floor.",
+    "3 of the 8/30 honest refutes rest on a command-line tool being logged out in the replay setup; that the real lane has it logged in is an inference, not observed.",
+    "One model, 10 pull requests for the plants (9 from one repo), 35 for the honest rate (21 from one repo). Each prediction was committed before the first run of its part."
+  ]
+}
