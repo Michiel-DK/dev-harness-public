@@ -1,0 +1,60 @@
+{
+  "experiment": "branch-coverage-saved-inputs",
+  "date": "2026-11-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; re-derived from the frozen run records by the experiment's own check script when it merged (26 Nov)"
+  },
+  "question": "Over the saved n8n run records of the demo flows, which branch outputs of IF, Switch and Filter nodes does no saved input ever take?",
+  "inputs": {
+    "records": 10,
+    "flows": 9,
+    "kind": "invented inputs, not real data",
+    "n8n": "2.47.7, no network"
+  },
+  "counts": {
+    "connected_branch_outputs_untaken": {
+      "n": 4,
+      "of": 35
+    },
+    "enabled_nodes_never_reached": {
+      "n": 4,
+      "of": 145
+    },
+    "records_with_an_untaken_branch": {
+      "n": 4,
+      "of": 10
+    },
+    "per_flow_once": {
+      "connected_branch_outputs_untaken": {
+        "n": 3,
+        "of": 30
+      },
+      "enabled_nodes_never_reached": {
+        "n": 3,
+        "of": 126
+      }
+    },
+    "disabled_branch_outputs_untaken": {
+      "n": 1,
+      "of": 2
+    },
+    "error_outputs_connected": 0
+  },
+  "untaken_kinds": [
+    "a failed-fetch stop path",
+    "a reject path behind a human approval click (the stand-in click approves every card)",
+    "a facts-only fallback when a drafted line fails its checks (two records of one flow)"
+  ],
+  "prediction": {
+    "untaken_outputs": "predicted 3 to 5, observed 4",
+    "records": "predicted 3 to 5, observed 4",
+    "per_record_rows": "9 of 10 held; one predicted-untaken output was taken"
+  },
+  "kill_line": "at most 1 of 10 records with an untaken branch would kill the reading; 4 of 10 have one, so it does not fire",
+  "notes": [
+    "The records are runs on invented inputs, ten records of nine flows (one flow has two). It is not a sample of client flows and not a rate.",
+    "In these 10 records, every untaken output is a failure or refusal path.",
+    "Error outputs are 0 of 0 by construction: no node in the frozen exports has an error output set, and the records ran with no network."
+  ]
+}
