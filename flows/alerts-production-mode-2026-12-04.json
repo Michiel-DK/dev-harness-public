@@ -1,0 +1,98 @@
+{
+  "experiment": "alerts-production-mode",
+  "date": "2026-12-04",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed run records by the experiment's own check script"
+  },
+  "question": "When a demo flow fails while it runs the way a live instance runs it (n8n started, the flow and its error alert both published, one request to the flow's own webhook), does the error alert start, does it name the flow and the failed step, and how soon?",
+  "images": [
+    {
+      "version": "2.47.7",
+      "digest": "sha256:b4b90747b81fcda7e76550c0d3aa7f0f64917a1e9573cff40d6834eaf2e0f8ea"
+    },
+    {
+      "version": "3.4.4",
+      "digest": "sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19"
+    }
+  ],
+  "inputs": {
+    "flows": 2,
+    "cases": 13,
+    "runs_per_case_per_image": 3,
+    "runs": 78,
+    "runs_without_a_verdict": 0,
+    "kind": "planted failures on invented data, not real data",
+    "network": "none; the Slack nodes are off and the alert ends in a dummy sink"
+  },
+  "counts": {
+    "runs_stopped_by_a_failure_that_alerted": {
+      "n8n_2": {
+        "n": 18,
+        "of": 18
+      },
+      "n8n_3": {
+        "n": 18,
+        "of": 18
+      }
+    },
+    "alerts_naming_the_flow_and_the_failed_step": {
+      "n8n_2": {
+        "n": 18,
+        "of": 18
+      },
+      "n8n_3": {
+        "n": 18,
+        "of": 18
+      }
+    },
+    "seconds_from_the_request_to_the_alert_step_starting": {
+      "n8n_2": "0.38 to 0.63",
+      "n8n_3": "0.39 to 1.08"
+    },
+    "alert_runs_in_controls_silent_stops_and_the_unpublished_alert_case": {
+      "n8n_2": {
+        "n": 0,
+        "runs": 21
+      },
+      "n8n_3": {
+        "n": 0,
+        "runs": 21
+      }
+    },
+    "alert_left_unpublished_refused_by_n8n": {
+      "n8n_2": {
+        "n": 3,
+        "of": 3
+      },
+      "n8n_3": {
+        "n": 3,
+        "of": 3
+      }
+    },
+    "partial_rows": 0,
+    "cases_with_the_same_outcome_on_both_images": {
+      "n": 13,
+      "of": 13
+    }
+  },
+  "not_covered_by_the_alert": {
+    "failure_cases_that_do_not_stop_the_flow_so_alert_nobody": 4,
+    "note": "three of them route the item to the flow's own 'needs a look' message; in all 3 runs on both images",
+    "unwritable_sink_cases_that_alert_but_also_stop_a_later_message_or_write": 2
+  },
+  "prediction": {
+    "cases_as_predicted": "12 of 13 per image",
+    "refuted": "one case: when the CRM write fails, the new-lead message is not sent either (6 of 6 runs); the prediction had guessed it would be sent"
+  },
+  "kill_lines": {
+    "an_alert_missing_in_a_stopped_run": "did not fire",
+    "an_alert_or_new_lead_message_later_than_60_s": "did not fire",
+    "more_than_a_third_without_a_verdict": "did not fire"
+  },
+  "notes": [
+    "The times are n8n's own, from the request to the alert step starting. No real message travelled to a phone.",
+    "One laptop, invented data, three runs per case: a count, not a rate. n8n Cloud was not run.",
+    "The two flows are invented demo flows (a web form into a CRM, a contact sync between two tools), not client flows."
+  ]
+}

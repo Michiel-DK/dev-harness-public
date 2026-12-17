@@ -1,0 +1,67 @@
+{
+  "experiment": "untaken-branches",
+  "date": "2026-12-04",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed run records by the experiment's own check script"
+  },
+  "question": "Every branch output of the demo flows that no saved input takes: can each be taken in n8n with one made-up input, and on a declined, not-approved or stopped path, does anything still reach a sending step?",
+  "images": [
+    {
+      "version": "2.47.7",
+      "digest": "sha256:b4b90747b81fcda7e76550c0d3aa7f0f64917a1e9573cff40d6834eaf2e0f8ea"
+    },
+    {
+      "version": "3.4.4",
+      "digest": "sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19"
+    }
+  ],
+  "inputs": {
+    "flow_exports": 22,
+    "variants": 17,
+    "variant_runs": 34,
+    "kind": "one made-up change per variant to an invented input or to a stand-in's fixed answer; no flow export changed",
+    "network": "none; every real node disabled"
+  },
+  "counts": {
+    "untaken_on_the_saved_inputs": {
+      "n": 17,
+      "of": 86,
+      "of_what": "connected outputs of enabled branching nodes"
+    },
+    "untaken_after_the_variants": {
+      "n": 0,
+      "of": 86
+    },
+    "untaken_outputs_taken": {
+      "n": 17,
+      "of": 17
+    },
+    "variant_runs_that_executed": {
+      "n": 34,
+      "of": 34
+    },
+    "rows_where_both_images_agree_on_taken_or_not": {
+      "n": 18,
+      "of": 18
+    },
+    "faults": {
+      "n": 0,
+      "of_what": "a sending step that got an item for the item on a declined, not-approved, stopped or not-to-send path"
+    }
+  },
+  "prediction": {
+    "lines_held": "17 of 18",
+    "refuted": "one variant did not reach its output because a check one step earlier already stopped that mail; a variant added before it ran then took the output"
+  },
+  "kill_lines": {
+    "fewer_than_half_takeable_without_changing_an_export": "did not fire (17 of 17 taken)",
+    "a_sending_step_reached_on_a_declined_or_stopped_path": "did not fire (0)"
+  },
+  "notes": [
+    "A declined path was taken on a stand-in's answer, not on a real approval answer, whose shape these flows do not read yet. So this does not show a real approval decline; it shows the wiring after it.",
+    "A disabled real node passes its input through, so a sending step 'getting an item' here means the item reached the place where a real send would happen.",
+    "Found, not fixed: in one flow a second run on the same day sends the same notes again, because nothing records a note as sent. That is outside the fault count above, which is about declined and stopped paths.",
+    "One run per variant per image: a count, not a rate. The flows are invented demo flows, not client flows."
+  ]
+}

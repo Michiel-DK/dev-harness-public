@@ -9,11 +9,12 @@ plan, build, get reviewed by other agents, get attacked by an agent whose only j
 merge. This page is the weekly scorecard of one such harness, run by one developer across their own projects.
 It shows what got shipped, what it cost, how often the gate caught something, and how healthy the setup itself is.
 Every number is a count or a sum over rows the harness already writes. **No file paths, prompts, transcripts or
-private repo names appear here, by construction**; the three public repos linked above are the one deliberate exception.
+private repo names appear on this page or in the files it is drawn from, by construction**; the three public repos linked above are the one deliberate exception.
+The `flows/` folder is separate: its result files are added by hand, not by this page's writer, and some of them name the private repo their numbers come from.
 The score below is a health check of the setup, not a grade of the work.
 
-Generated 2026-11-24 · 19 weeks since the harness went live (2026-07-20) · 1,399 merges · 9.85B tokens · $8,695 priced.
-The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every number below from `history.json`.
+Generated 2026-12-14 · 21 weeks since the harness went live (2026-07-20) · 1,724 merges · 16.88B tokens · $13,446 priced.
+The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every headline number below from `history.json`.
 
 ## What runs, and what each stage writes down
 
@@ -34,21 +35,21 @@ Loop 2 · the harness measuring itself (nightly + Monday)
 
 | | last 4 weeks | prior 4 | all weeks since live |
 |---|---:|---:|---:|
-| credited merges (code-class + green CI at merge time) | **404** of 495 merged | 186 of 197 | 905 of 1399 |
-| CI green at merge | 99% | 97% | 96% |
-| merged on red CI | 4 | 6 | 54 |
-| rejected / superseded | 86 / 2 | 2 / 0 | 103 / 17 |
-| sessions abandoned (edits, no PR) | 19% of 470 | 47% of 240 | 26% of 893 |
-| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **231** runs · 407 code merges | 101 · 192 | 510 · 931 |
-| refuter kill rate (verify gate) | 17% of 1101 verdicts | 25% of 419 | 30% of 2312 |
+| credited merges (code-class + green CI at merge time) | **376** of 483 merged | 409 of 474 | 1167 of 1724 |
+| CI green at merge | 98% | 98% | 96% |
+| merged on red CI | 8 | 9 | 61 |
+| rejected / superseded | 41 / 1 | 73 / 1 | 129 / 17 |
+| sessions abandoned (edits, no PR) | 14% of 669 | 25% of 412 | 22% of 1336 |
+| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **285** runs · 384 code merges | 189 · 417 | 702 · 1200 |
+| refuter kill rate (verify gate) | 15% of 1204 verdicts | 23% of 890 | 27% of 3096 |
 | reverted after merge (of which credited) | 0 (0) | 0 (0) | 0 (0) (1 earlier week: n/a) |
-| fix-forward candidates (weak link) | 7 | 2 | 28 (1 earlier week: n/a) |
+| fix-forward candidates (weak link) | 0 | 7 | 28 (1 earlier week: n/a) |
 
 The two windows are not the same population: the session roster grew on 2026-10-28 (two busy repos added), which is most of the jump in sessions and in the abandoned share. The all-weeks column is there so a bad early week cannot hide behind a good recent one.
 
-**Predictions on the harness itself.** Every behavioural change ships with a pre-registered prediction and a review date. **69 grades so far over 57 stubs: 21 pass · 19 partial · 9 fail · 20 ungradeable.** 8 stubs are open with a date and 7 wait on an event, out of 93 stubs in all; the groups overlap, because a graded stub can be re-armed with a new date, and closed or parked stubs are in none.
+**Predictions on the harness itself.** Every behavioural change ships with a pre-registered prediction and a review date. **76 grades so far over 63 stubs: 24 pass · 22 partial · 9 fail · 21 ungradeable.** 2 stubs are open with a date and 7 wait on an event, out of 93 stubs in all; the groups overlap, because a graded stub can be re-armed with a new date, and closed or parked stubs are in none.
 
-**Claims re-measured after merge.** Each number or test claim in the text of a merged pull request is re-run at the merge commit; one that does not reproduce counts as wrong. *Gated* = built through the lane, *plain* = not. Week of 2026-11-16: gated 5 wrong of 113 claims in 69 PRs · plain 1 wrong of 64 claims in 36 PRs. One-off audit 2026-11-09 (plain arm, one repo): 4 wrong of 75.
+**Claims re-measured after merge.** Each number or test claim in the text of a merged pull request is re-run at the merge commit; one that does not reproduce counts as wrong. *Gated* = built through the lane, *plain* = not. Week of 2026-11-30: gated 5 wrong of 177 claims in 41 PRs · plain 6 wrong of 197 claims in 54 PRs. One-off audit 2026-11-09 (plain arm, one repo): 4 wrong of 75.
 
 ## Same task, built twice: with the gate and without
 
@@ -74,15 +75,16 @@ The two windows are not the same population: the session roster grew on 2026-10-
 
 ![score over time](score.svg)
 
-A weighted roll-up over four structural checks (skills validate, routing fires, consumers sit at the pin, self-tests pass).
-Hollow points were reconstructed by re-running the scorecard at past commits; filled points are live runs (Mondays from now on).
+A weighted roll-up over five structural checks (skills validate, routing fires, consumers sit at the pin, self-tests pass, the files every session reads stay within their line budget).
+The fifth has been scored since 2026-11-09. It has no mark below: it scored 100 on its first run, so the drop on that date is consumers off the pin, not the instrument.
+Hollow points were reconstructed by re-running the scorecard at past commits; filled points are live runs, about one a week.
 Dashed marks are changes to the instrument — a drop at a mark is a correction, not decay:
 
 - ▲1 2026-08-25 — scorecard first wired (4 of 5 dimensions; drift scored on zero consumers)
 - ▲2 2026-10-20 — skill validator fixed (#82) — skillsValid 66 → 91
 - ▲3 2026-10-28 — drift measured over real consumers (S-166, #85) — 100-on-nothing becomes 0-of-7
 
-Latest 2026-11-24: **86/100 A** — skillsValid 90 (w25) · triggersRouting 98 (w25) · reposInSync 67 (w20) · selfTested 87 (w15) · proseBudget 83 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
+Latest 2026-12-14: **79/100 B** — skillsValid 65 (w25) · triggersRouting 98 (w25) · reposInSync 67 (w20) · selfTested 87 (w15) · proseBudget 83 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
 
 ## Cost per credited merge
 
@@ -99,8 +101,11 @@ Latest 2026-11-24: **86/100 A** — skillsValid 90 (w25) · triggersRouting 98 (
 | 2026-11-02 | $843 | 82 | $10 | 141 / 148 | 1.00B | 97% |
 | 2026-11-09 | $1,592 | 113 | $14 | 337 / 337 | 1.93B | 96% |
 | 2026-11-16 | $1,921 | 97 | $20 | 943 / 943 | 2.31B | 96% |
+| 2026-11-23 | $1,572 | 76 | $21 | 297 / 297 | 2.39B | 97% |
+| 2026-11-30 | $1,919 | 94 | $20 | 427 / 427 | 2.66B | 97% |
+| 2026-12-07 | $1,439 | 109 | $13 | 391 / 393 | 2.21B | 97% |
 
-9 complete weeks with token rows: $8,516 over 608 credited merges, **$14 each**. The priced total in the header ($8,695) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
+12 complete weeks with token rows: $13,446 over 887 credited merges, **$15 each**. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
 
 ## Cost per scheduler queue
 
@@ -110,6 +115,9 @@ Latest 2026-11-24: **86/100 A** — skillsValid 90 (w25) · triggersRouting 98 (
 | 2026-11-02 | $102 · 27 | $3 · 4 | $33 · 15 | $19 · 8 | $14 · 9 | $2 · 2 | $107 · 27 | $10 · 12 | $551 · 44 | — |
 | 2026-11-09 | $400 · 102 | — | $32 · 13 | $90 · 23 | $47 · 20 | — | $125 · 29 | $207 · 60 | $691 · 90 | — |
 | 2026-11-16 | $308 · 51 | — | $52 · 18 | $63 · 29 | $73 · 24 | — | $322 · 96 | $302 · 70 | $802 · 655 | — |
+| 2026-11-23 | $282 · 41 | — | $37 · 17 | $27 · 24 | $64 · 20 | — | $225 · 63 | $213 · 68 | $724 · 64 | — |
+| 2026-11-30 | $218 · 38 | — | $30 · 11 | $11 · 11 | $51 · 17 | — | $250 · 60 | $536 · 169 | $822 · 121 | — |
+| 2026-12-07 | $280 · 53 | — | $21 · 16 | $7 · 10 | $19 · 10 | — | $365 · 69 | $309 · 142 | $439 · 93 | — |
 
 Each cell is dollars · token sessions. A *queue* is the laptop scheduler's job-id prefix: one per project or chore stream, codes only.
 A session counts for a queue when it ran in the job's repo and started inside exactly one of that repo's job windows. *Not a job* = the join looked and found none, two overlapping jobs (ambiguous, left unassigned rather than guessed), or an interactive session. *Not looked* = mined before the join existed.
@@ -125,7 +133,7 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 ## Definitions
 
 - **merge** — a pull request merged on GitHub in one of the repos the harness is mounted in. The build lane opens it and stops; after CI the main loop or the developer merges it, always under the developer's own account, so the page cannot tell the two apart. Most are opened by the lane, which is why a week can hold a hundred.
-- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 193 of 1399 in this file.
+- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 195 of 1724 in this file.
 - **merged on red CI** — merged while CI was failing. Whoever merged it, the gate was not green.
 - **gate coverage** — review and refuter rows exist only for changes built through the lane workflow. A merge from a plain session has none, so a week can show credited merges with zero verdicts; "credited" does not require a verdict. That is a gap in the definition, kept visible rather than papered over.
 - **session** — one interactive or lane session in a roster of repos, mined from the CLI's own transcripts; **token session** — any session with token usage, mined from every project directory including workflow worktrees. The second set is larger; the two are not the same population.
@@ -137,11 +145,12 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 
 ## Limits, stated
 
-- One developer, one harness, a few months of rows. One controlled comparison exists (the built-twice table above), on easy tasks only: nothing here says what the weekly numbers would be without the harness.
+- One developer, one harness, a few months of rows. Two controlled comparisons exist, neither with a verdict: the built-twice table above, on easy tasks only, and a run on real coding tasks that stopped at 32 of a registered 80 pairs (plain 19/32 resolved, gated 12/32; row gate-anchor-stage1 in [`flows/RESULTS.md`](flows/RESULTS.md)). Nothing here says what the weekly numbers would be without the harness.
 - The three linked repos are public snapshots of work built through the harness; most merges counted here happened in repos that stay private.
 - Before the harness went live, the same repos had 1609 merges over 25 weeks (2026-01-19 to 2026-07-13): 93% green at merge, 110 merged on red. No build lane, no gate, partly different repos — not a control arm, shown so the cut at 2026-07-20 is visible rather than hidden.
 - The badge and the latest score point are the last published run. The number can move between runs (it did on 2026-10-28, see TRACE.md); the next Monday run publishes the new one.
 - The score measures structure, not outcomes. The outcome numbers stop at merge time.
+- The "reverted after merge" and "fix-forward candidates" rows are known to under-count: the detector last wrote a row on 2026-11-13, so later weeks show 0 without having been looked at, and it misses a revert written by hand (no GitHub revert stamp, no `Revert "<title>"` title).
 - Token history begins when transcript mining started; earlier sessions are gone.
 
 ## Files
@@ -152,9 +161,11 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 | `index.html` | the interactive page (hover, table views, dark mode) |
 | `badge.json` | shields.io endpoint with the latest grade |
 | `score.svg`, `cost.svg`, `parts.svg` | the charts above, rendered by the writer — no JS |
-| `verify.js` | re-derives every number on this page from `history.json`; run `node verify.js` |
+| `verify.js` | re-derives every headline number on this page from `history.json`; run `node verify.js` |
 | `TRACE.md` | one harness change followed from observation to grade |
 | `FAILURES.md` | a refuter kill, a prediction that failed and fired its own kill clause, the nine-week vacuous score |
+| `flows/` | result files of experiments, most of them on demo automation flows; counts only, added by hand, not rendered by the writer and not covered by `verify.js` |
+| `flows/README.md`, `flows/RESULTS.md` | what the files in `flows/` hold, and one row per experiment |
 
 Generated after the Monday digest by a writer that lives in the private harness repo, so its redaction tests cannot be checked from here.
 What can be checked: every number on this page re-derives from `history.json`. No field in that file carries a path, a repo name, a prompt or a transcript; the only prose is the note on each score point and the label on each instrument change.

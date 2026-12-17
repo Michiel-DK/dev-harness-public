@@ -1,0 +1,65 @@
+{
+  "experiment": "n8n3-demo-runs",
+  "date": "2026-12-04",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the committed run records by the experiment's own check script"
+  },
+  "question": "Do the demo flows execute the same on n8n 3 (the stable release a firm would install on the run day) as on the n8n 2 build every earlier demo record was made on?",
+  "images": [
+    {
+      "version": "3.4.4",
+      "channel": "stable",
+      "digest": "sha256:239af82b5092901ccf086942e1312a535faf6e329053ba653dad310eba119d19"
+    },
+    {
+      "version": "2.47.7",
+      "channel": "stable (control)",
+      "digest": "sha256:b4b90747b81fcda7e76550c0d3aa7f0f64917a1e9573cff40d6834eaf2e0f8ea"
+    }
+  ],
+  "inputs": {
+    "flow_exports": 21,
+    "runs_per_export_per_image": 1,
+    "kind": "invented inputs, not real data",
+    "network": "none; every real node (Slack, mail, sheet, CRM, model) disabled"
+  },
+  "counts": {
+    "executed_the_same": {
+      "n": 21,
+      "of": 21
+    },
+    "differ": {
+      "n": 0,
+      "of": 21
+    },
+    "fail_on_n8n3": {
+      "n": 0,
+      "of": 21
+    },
+    "no_runtime_verdict": {
+      "n": 0,
+      "of": 21
+    },
+    "node_outputs_with_equal_item_json": {
+      "n": 434,
+      "of": 434,
+      "note": "recorded beside the verdict, not part of it"
+    }
+  },
+  "prediction": {
+    "predicted": "same on all 21",
+    "observed": "same on 21 of 21",
+    "note": "the prediction was committed after the n8n 2 runs and before the first n8n 3 run"
+  },
+  "kill_lines": {
+    "more_than_10_without_a_verdict": "did not fire (0 of 21)",
+    "none_differ_or_fail": "fired (0 of 21): for these flows, the static node-type check said as much as an execution did"
+  },
+  "notes": [
+    "Same means: each flow executes on both, the items out per node are equal, and every sink is equal.",
+    "This shows the plain-logic path and n8n's own nodes on n8n 3, not a real Slack, mail, sheet or CRM node and not a credential.",
+    "One run per flow per image is a count, not a rate. One n8n 3 build was run; a later one can differ. The control is not the newest n8n 2.",
+    "The flows are invented demo flows, not client flows."
+  ]
+}

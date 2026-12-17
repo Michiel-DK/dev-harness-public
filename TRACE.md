@@ -91,4 +91,4 @@ grade, so the grader on 11-11 sees the reframing dated before the date rather th
 A reader is entitled to call that convenient; the tally on the main page counts ungradeable
 grades separately for exactly this reason.
 
-That grade, pass, partial or fail, will land in the prediction tally on the main page.
+The stub has since been graded, and that grade is counted in the prediction tally on the main page.
