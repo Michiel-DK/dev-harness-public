@@ -1,0 +1,56 @@
+{
+  "experiment": "placeholder-restore",
+  "date": "2026-12-16",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is re-derived there from the stored calls by the experiment's own table script (every call restored again, every check graded again); no prompt, no draft and no model response is in this receipt"
+  },
+  "question": "n8n's Automation Handbook case study \"Nate 2.0\" (read 9 Dec 2026) keeps exact values out of the model step as placeholders, restores them in code afterwards, and escalates instead of sending when a required placeholder is missing. On a small local model writing one sentence in two of our demo flows, does that remove the model's value errors, and what does it cost?",
+  "method": {
+    "model": "gemma4-e2b-ctx16k, local through Ollama 0.40.22, temperature 0; no hosted call, no key",
+    "arm_a": "today's English prompt of each flow, with the figures in the facts block (a repeat of experiment 27's English run)",
+    "arm_b": "the same prompt with only the lines that name a value changed, and every name, label, figure, amount and date in the facts replaced by a placeholder; code puts the exact values back, then the flow's own checks run on the restored sentence as on arm A",
+    "escalation": "an unknown placeholder, a required placeholder missing, or a stray brace after restoring: the sentence is not sent, not counted as a pass, and its checks are not counted; the reader gets the flow's plain facts line instead",
+    "passes": "one pass per arm per flow, and one repeat pass of arm B on the viewing-feedback flow",
+    "changes_in_arm_b_besides_placeholders": "arm A's figure rule carries an example amount that arm B's does not; arm B asks for the viewing count in placeholder form in the same label format as arm A"
+  },
+  "inputs": {
+    "target_flows": ["demo-real-estate-viewing-feedback (8 sentences)", "demo-recruitment-sponsored-spend (6 sentences)"],
+    "control_flow": "demo-ai-draft-review-publish (30 sentences)",
+    "kind": "the English adapters of experiment 27 with the demos' invented fixtures, not client data"
+  },
+  "counts": {
+    "target_flows_14_sentences": {
+      "arm_a_today": { "pass": 3, "of": 14, "escalated": 0, "value_check_units": 17 },
+      "arm_b_placeholders": { "pass": 1, "of": 14, "escalated": 11, "sent": 3, "value_check_units_among_sent": 2 },
+      "reader_gets_the_plain_facts_line": { "arm_a": 11, "arm_b": 13, "of": 14 }
+    },
+    "per_flow": {
+      "demo-real-estate-viewing-feedback": { "sentences": 8, "arm_a_pass": 0, "arm_b_pass": 1, "arm_b_escalated": 5, "value_check_units_a": 13, "value_check_units_b": 2 },
+      "demo-recruitment-sponsored-spend": { "sentences": 6, "arm_a_pass": 3, "arm_b_pass": 0, "arm_b_escalated": 6, "value_check_units_a": 4, "value_check_units_b": 0 }
+    },
+    "control_30_sentences": {
+      "arm_a_today": { "pass": 26, "escalated": 0 },
+      "arm_b_placeholders": { "pass": 9, "escalated": 20 }
+    },
+    "restore_code": "it stopped every sentence with a lost or made-up placeholder, and no placeholder put a wrong value into a sentence; what failed is the model's copying of the placeholders",
+    "arm_a_same_as_experiment_27": { "n": 44, "of": 44, "note": "drafts identical to experiment 27's first pass, on a newer Ollama" },
+    "arm_b_repeat_pass_same_drafts": { "n": 8, "of": 8 }
+  },
+  "prediction": {
+    "target_flows_arm_b": { "pass_predicted": 6, "pass_measured": 1, "escalated_predicted": 3, "escalated_measured": 11, "of": 14 },
+    "control_arm_b": { "pass_predicted": 24, "pass_measured": 9, "escalated_predicted": 2, "escalated_measured": 20, "of": 30 },
+    "verdict": "refuted",
+    "note": "the prediction was committed before the first model call"
+  },
+  "kill_lines": {
+    "no_signal_arm_a_value_check_units_under_5": "did not fire (17)",
+    "arm_b_escalates_more_than_a_third_of_the_target_sentences": "fired (11 of 14)"
+  },
+  "notes": [
+    "The fall in value-check units from 17 to 2 is not a removal: the 2 come from the 3 sentences arm B sent, and the earlier error kinds are gone only because those sentences now escalate.",
+    "The model treats the names of facts keys and placeholders as one set: it writes a key where a placeholder belongs, or the wrong placeholder. Arm B's prompt names keys, which may invite this; a prompt that never names a key was not tested.",
+    "Two of the 3 sentences arm B sent fail the numbers check on a full date where the prompt meant a month; that cost comes from arm B's wording, not from the model.",
+    "Verdict on this model: the method is not added to our flow building blocks. Reopen on another model, an arm-B prompt that never names a facts key, or a flow with a rewrite-in-voice step."
+  ]
+}
