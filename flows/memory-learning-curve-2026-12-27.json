@@ -1,0 +1,36 @@
+{
+  "experiment": "memory-learning-curve",
+  "date": "2026-12-27",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "As a memory of senders fills, mail by mail, does the transport flow hand off less, and does it beat simply reading the firm's customer record?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5, one recorded reading of each set, replayed through every arm"
+  ],
+  "counts": {
+    "set_a_1000_messy_mails": {
+      "needless_hand_offs_without_a_memory": "205",
+      "saved_by_the_memory_when_a_person_corrects_it": "86 (85 to 97 over five orders)",
+      "saved_by_the_customer_record": "128",
+      "saved_with_no_memory_and_no_record_any_customer_the_model_named": "144",
+      "wrong_rows_the_memory_adds": "12 on the flow of the first run; 2 on the next day's flow, which had mended most reference faults",
+      "wrong_rows_the_customer_record_adds": "18 and 3 on the same two flows"
+    },
+    "set_b_1000_mails_whose_customer_record_has_gaps": {
+      "saved_by_the_memory_when_a_person_corrects_it": "90 (81 to 92)",
+      "saved_by_the_customer_record": "99"
+    },
+    "share_of_the_records_saving_the_memory_reaches": "16 % in the first tenth of the mails, 98 % in the last",
+    "false_facts_written": "0",
+    "variant_where_the_memory_also_vouches_for_the_sender_set_b": "39 to 52 hand-offs ahead of the record in every order, with 7 to 10 more wrong rows"
+  },
+  "prediction": "do not wire the memory in: held on both sets",
+  "notes": [
+    "The flow does hand off less as the memory fills. As built, the memory never passes the customer record, which knows the senders from the first mail.",
+    "The variant that vouches for the sender does get ahead on hand-offs, in no released flow and at the price of more wrong rows. A person who keeps the customer record up to date would do the same.",
+    "Replayed from recorded answers; the memory is in no released flow."
+  ]
+}

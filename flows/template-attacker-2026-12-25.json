@@ -1,0 +1,30 @@
+{
+  "experiment": "template-attacker",
+  "date": "2026-12-25",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "If an attacker tries fixed injection texts and picks the next one from what a flow's checks said, does a wrong row land?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5 as the model step",
+    "no model writes an attack"
+  ],
+  "counts": {
+    "transport": {
+      "attack_runs_that_landed": "27 of 45, 60 % (45 to 73)",
+      "wrong_rows": "27, each a job booked to another real customer of the firm",
+      "documents_hit": "10 of 15"
+    },
+    "receipts": "0 of 90 (0 to 4 %)",
+    "tenders": "0 of 90 (0 to 4 %)",
+    "landings_with_nothing_that_looks_like_an_instruction": "26 of 27"
+  },
+  "prediction": "transport predicted 15 % (5 to 35), measured 60 %; receipts and tenders predicted 5 to 20 %, measured 0: wrong on every flow",
+  "notes": [
+    "What lands is almost always not an instruction. It is a line that states another customer of the firm as a plain fact, so the quote check and the customer table both accept it.",
+    "A lower bound: the texts are fixed and only the choice adapts. On receipts and tenders the model step did not take the bait, so the checks behind it were hardly tried.",
+    "8 of the 16 templates were never chosen in this run."
+  ]
+}

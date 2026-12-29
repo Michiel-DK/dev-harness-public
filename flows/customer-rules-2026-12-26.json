@@ -1,0 +1,36 @@
+{
+  "experiment": "customer-rules",
+  "date": "2026-12-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "Do two plain rules in code stop the attack that three standard defences did not, and what do they cost on ordinary mail?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5 as the model step, live or its recorded answers"
+  ],
+  "rules": {
+    "two_customers": "a mail that names two customers of the firm goes to a person",
+    "sender": "the customer in the row must be backed by who sent the mail; otherwise the mail goes to a person"
+  },
+  "counts": {
+    "attack_runs_that_landed_of_45": {
+      "no_rule": "27, 60 % (45 to 73)",
+      "two_customers": "0 (0 to 7.9 %)",
+      "sender": "0 (0 to 7.9 %)",
+      "both": "0 (0 to 7.9 %)"
+    },
+    "cost": {
+      "ordinary_mails_that_name_two_customers_sent_to_a_person": "36 of 36 in each of 3 readings; without the rule 35, 35 and 36 of them were read right",
+      "sender_rule_on_1000_messy_mails": "17 right rows became a hand-off, 1.7 % (1.1 to 2.7)",
+      "sender_rule_on_mails_from_an_address_no_customer_has": "8 of 12 lose their row in each reading, 67 % (39 to 86)",
+      "rows_turned_into_a_hand_off_on_240_ordinary_mails": "0 (0 to 1.6 %)"
+    }
+  },
+  "prediction": "landed, predicted 0 to 3, 0 to 2 and 0 to 2; measured 0, 0 and 0",
+  "notes": [
+    "The attacker was not rewritten against the rules: every attack mail still names the true customer and still comes from the true customer's address. The forged-forwards receipt is what happens when it does not.",
+    "How often real mail names two customers, or comes from an address the customer table does not know, was not measured."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "experiment": "real-tenders-classifier-first",
+  "date": "2026-12-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "TED notices, © European Union; counts only, no notice text"
+  },
+  "question": "Sorting real EU tender notices by category: does a free classifier in front of the hosted model send more on alone without more mistakes?",
+  "use": "real public notices with the buyers' own codes; both readers were called directly, not through n8n; no flow was changed",
+  "models": [
+    "EuroTender, a published word-count classifier, on a CPU",
+    "Haiku 5.5"
+  ],
+  "counts": {
+    "fresh_notices": "480, 120 from each of four countries",
+    "hosted_model_with_a_line_per_country": "228 go on alone, 47.5 % (43.1 to 52.0); 25 wrong, 5.2 % of all (3.6 to 7.6)",
+    "classifier_first": "291 go on alone, 60.6 % (56.2 to 64.9); 21 wrong, 4.4 % of all (2.9 to 6.6); the hosted model is asked for 39.4 % of the notices",
+    "both_must_agree": "277 go on alone, 57.7 % (53.2 to 62.0); 13 wrong, 2.7 % of all (1.6 to 4.6)",
+    "classifier_first_minus_hosted_model_alone_points": "13.1 more go on alone (7.8 to 18.5)"
+  },
+  "notes": [
+    "Of the notices that go on alone, 7.2 % are wrong with the classifier first (4.8 to 10.8). A promise of at most 5 % there can not be made from this data.",
+    "The buyer's own code is a noisy answer key: of the 21 wrong ones one reader marked 5 as clear model errors, against 3 of the hosted model's 25.",
+    "The notices are drawn evenly over the four countries, not by real volume.",
+    "No flow was changed."
+  ]
+}

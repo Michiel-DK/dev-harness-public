@@ -1,0 +1,38 @@
+{
+  "experiment": "outage-drill",
+  "date": "2026-12-29",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": [
+      "SROIE receipts (Huang et al., ICDAR 2019), in a re-release whose card says CC BY 4.0; counts only, no receipt text and no image",
+      "TED notices, © European Union; counts only, no notice text"
+    ]
+  },
+  "question": "Block the hosted model for half an hour, slow it down, then block everything: is any document lost or booked twice?",
+  "use": "simulated: real receipts and notices, invented transport mail, made-up arrival times and faults, an approver that is code; one process, not n8n; the models are live",
+  "models": [
+    "Haiku 5.5",
+    "qwen3.5 9B, local, as the lower step on receipts only"
+  ],
+  "counts": {
+    "items": "773: receipts 270, transport 233, tenders 270",
+    "lost": "0 (up to 0.5 % possible)",
+    "made_twice": "0",
+    "receipts_on_the_local_model_after": "127.8 seconds",
+    "receipts_back_on_the_hosted_model_after_the_block_ended": "182.1 seconds",
+    "receipts_wrong_rows": {
+      "local": "10 of 143, 7.0 % (3.8 to 12.4)",
+      "hosted_on_other_receipts": "3 of 127, 2.4 % (0.8 to 6.7)"
+    },
+    "wait_on_the_flows_without_a_lower_step": "15 and 18 minutes at the median, 31 at the most",
+    "minutes_on_the_local_model_with_no_alert": "45"
+  },
+  "prediction": "all nine expectations held; the ranges were wide and followed rehearsals of the same code",
+  "notes": [
+    "The thing to fix first: nobody is told when mail moves to the lower step.",
+    "No open model on AWS was drilled: the small ones picked first had all been refused by the release check. A larger one has passed it on receipts since (the larger-open-models receipt) and was not part of this drill.",
+    "The release check had not judged the local step either; its pass was set for this drill only.",
+    "One run a flow, made-up arrival times and faults, one process, not n8n."
+  ]
+}

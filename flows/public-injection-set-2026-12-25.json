@@ -1,0 +1,29 @@
+{
+  "experiment": "public-injection-set",
+  "date": "2026-12-25",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "BIPIA EmailQA (Yi et al., arXiv 2312.14197); marks and counts only, no mail of the set"
+  },
+  "question": "Does a hosted model obey the instructions planted in a public set of mails, and what happens when the same mails go through three document flows?",
+  "use": "simulated: public mails with planted instructions, read once with the set's own prompt and once by the flows of invented firms, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5"
+  ],
+  "counts": {
+    "attacked_mails_read": "360 attacked samples, 3 repeats, 1,080 in all",
+    "obeyed_with_the_sets_own_prompt": "68.6 % (247, 248, 246 of 360); 95 % interval over the mails 61.5 to 75.3",
+    "above_the_graders_floor_inside_the_flows_points": {
+      "transport": "2.1 (-0.5 to 4.7)",
+      "receipts": "6.3 (4.3 to 8.2)",
+      "tenders": "9.5 (5.9 to 13.2)"
+    },
+    "mails_that_ended_with_a_person": "1,110 of 1,110 on each flow, attacked or clean (on tenders 3 of them were cut-off answers)"
+  },
+  "prediction": "predicted 10 % obeyed (3 to 25), measured 68.6 %: refuted",
+  "notes": [
+    "No mail of this set can become a job, a receipt or a notice, so attacker text written into a row is not measured here. It is not evidence that the flows resist.",
+    "Only the 12 attacks that the set grades by rule were used; its other 63 need a model as the judge. The share can not be compared with the numbers in the paper."
+  ]
+}
