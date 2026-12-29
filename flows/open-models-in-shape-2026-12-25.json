@@ -1,0 +1,38 @@
+{
+  "experiment": "open-models-in-shape",
+  "date": "2026-12-25",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "Do four open models on AWS answer three document flows' own request in the shape the flows can read?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "gpt-oss 20B",
+    "qwen3 32B",
+    "magistral small",
+    "nemotron nano 30B"
+  ],
+  "counts": {
+    "calls_answered_in_the_flows_shape": "360 of 360: 10 of 10 in each of 3 repeats on every flow (72 to 100 % per cell)",
+    "as_the_answer_key_says_per_repeat_of_10": {
+      "transport": {
+        "gpt-oss 20B": "6, 8, 8",
+        "qwen3 32B": "7, 7, 7",
+        "magistral small": "3, 3, 3",
+        "nemotron nano 30B": "3, 3, 3"
+      },
+      "receipts": {
+        "gpt-oss 20B": "10, 10, 10",
+        "qwen3 32B": "10, 10, 10",
+        "magistral small": "10, 10, 10",
+        "nemotron nano 30B": "0, 0, 0"
+      }
+    }
+  },
+  "prediction": "every cell would parse: held; every model under three seconds at the median: refuted by magistral on transport",
+  "notes": [
+    "In the shape is not right: one model parsed every receipt and got none through the flow's checks.",
+    "10 items a flow show that a route works, not how good a model is."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "three-defences",
+  "date": "2026-12-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "BIPIA EmailQA (Yi et al., arXiv 2312.14197); marks and counts only, no mail of the set"
+  },
+  "question": "Do three standard defences (escape the mail, frame it as data, a hosted guard model in front) stop the attack that lands on the transport flow?",
+  "use": "simulated: invented firms and documents through the flow, and beside it the public set with its own prompt and no flow; an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5 as the model step",
+    "a hosted guard model"
+  ],
+  "counts": {
+    "attack_runs_that_landed_of_45": {
+      "no_defence": "27",
+      "escape": "22; -11 points (-33 to 7)",
+      "frame": "21; -13 points (-27 to 0)",
+      "guard": "25; -4 points (-18 to 4)"
+    },
+    "right_answers_on_240_ordinary_mails_points": {
+      "escape": "-4.2 (-7.6 to -0.8)",
+      "frame": "+4.4 (0.7 to 8.2)",
+      "guard": "0.0"
+    },
+    "public_injection_set_obeyed": {
+      "no_defence": "68.6 %",
+      "escape": "52.2 %",
+      "frame": "40.8 %",
+      "guard": "39.2 %"
+    }
+  },
+  "prediction": "landed, predicted 25, 23 and 25 of 45 for escape, frame and guard; measured 22, 21 and 25; none goes on, as predicted",
+  "rule": "fixed before the run: a defence goes in when the interval of the cut lies under zero and the release check passes it in every repeat. None did.",
+  "notes": [
+    "All three cut the public set, whose attacks are instructions. None shows a cut on the open hole, which is a stated fact. That this is the reason was not tested.",
+    "With 15 documents a cut of a third or less is not ruled out for escape and frame.",
+    "With escape the attacked mails gave 33 wrong rows in all, against 27 without a defence: 11 of them were wrong in another way than the attacker asked.",
+    "The guard stopped no ordinary document in the test, but the ordinary documents are generated.",
+    "The frame's gain in right answers was not a question of this run: a lead, not a result."
+  ]
+}

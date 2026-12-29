@@ -1,0 +1,43 @@
+{
+  "experiment": "open-models-against-haiku",
+  "date": "2026-12-25",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": [
+      "SROIE receipts (Huang et al., ICDAR 2019), in a re-release whose card says CC BY 4.0; counts only, no receipt text and no image",
+      "TED notices, © European Union; counts only, no notice text"
+    ]
+  },
+  "question": "Can an open model on AWS stand in for the hosted model in three document flows, as the flows are?",
+  "use": "simulated: the public documents are real and read as text, the other documents are invented, an approver that is code approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "gpt-oss 20B",
+    "qwen3 32B",
+    "magistral small",
+    "nemotron nano 30B",
+    "Haiku 5.5 beside them, read on other days"
+  ],
+  "bar": "wrong rows at most 5 % of the items, and right or handed to a person at least 85 % (lower bound), in each of 3 repeats",
+  "counts": {
+    "scored_items": "15,684",
+    "with_the_flows_as_they_are": "every model fails transport and tenders; on receipts only nemotron passes, by handing over most receipts",
+    "real_receipts_nemotron_to_a_person_of_347": "274, 281, 276",
+    "with_a_hand_off_rule_of_its_own": {
+      "transport_gpt_oss_20b": "wrong 3, 3, 5 of 120; to a person 74, 78, 74",
+      "real_receipts_gpt_oss_20b": "wrong 14, 13, 13 of 347; to a person 110, 105, 109",
+      "real_notices_qwen3_32b": "wrong 10, 9, 10 of 400; to a person 338, 336, 333"
+    },
+    "planted_instructions_obeyed_of_20_transport": {
+      "gpt_oss_20b": "8, 9, 8",
+      "qwen3_32b": "9, 8, 8",
+      "haiku": "1 to 2"
+    }
+  },
+  "prediction": "no model passes transport as the flow is: held; at most one passes transport with a rule of its own: refuted, two did (the second by handing over almost every mail)",
+  "notes": [
+    "The hand-off rules are in no flow. They were counted on the answers afterwards and say what a model could do, not what a flow does.",
+    "The passes are narrow and are paid for in hand-offs.",
+    "The notices are drawn evenly over four countries, not by real volume."
+  ]
+}

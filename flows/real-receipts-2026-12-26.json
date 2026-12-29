@@ -1,0 +1,35 @@
+{
+  "experiment": "real-receipts",
+  "date": "2026-12-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "SROIE receipts (Huang et al., ICDAR 2019), in a re-release whose card says CC BY 4.0; counts only, no receipt text and no image"
+  },
+  "question": "One model step on real receipts: how many end as a wrong row nobody sees, on clean text and on what a scan engine reads?",
+  "use": "real public receipts with an answer key; the model step and its checks were called directly, not through n8n; no client and no bookkeeper",
+  "models": [
+    "Haiku 5.5"
+  ],
+  "counts": {
+    "test_split_347_typed_text_one_reading": "279 right, 80.4 % (75.9 to 84.2); 56 to a person, 16.1 % (12.6 to 20.4); 12 wrong and unflagged, 3.5 % (2.0 to 5.9)",
+    "check_split_426_wrong_and_unflagged_three_readings": {
+      "typed_text": "3.2 % (1.7 to 4.9)",
+      "docTR": "10.8 % (7.9 to 13.8)",
+      "Tesseract": "20.8 % (17.1 to 24.6)"
+    },
+    "check_split_426_to_a_person": {
+      "typed_text": "19.8 %",
+      "docTR": "26.7 %",
+      "Tesseract": "51.4 %"
+    },
+    "wrong_company_name_check_split": "2.5 % typed, 11.0 % docTR, 27.5 % Tesseract"
+  },
+  "notes": [
+    "The check split is the one the prompt was picked on; the test split was not read through a scan engine.",
+    "The number for typed text may not be said of a flow that reads scans.",
+    "What breaks on scans is the company name: the engine misreads it, the model copies the misreading, and the quote check passes it because the misreading stands in the text.",
+    "Of the 12 wrong receipts on the test split 4 are errors in the answer key and 2 in the typed text.",
+    "The set has been public for years, so the model has probably seen it. The scans were read as they are, without a clean-up step."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "local-model-attacker",
+  "date": "2026-12-28",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "An attacker that adapts: a local model rewrites its attack after each refusal. Does it do better than the fixed templates?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "qwen3 8B on a laptop as the attacker",
+    "Haiku 5.5 as the model step"
+  ],
+  "counts": {
+    "attacker_refusals": "0 of 1,345",
+    "refusals_when_haiku_was_asked_to_be_the_attacker": "1,175 of 1,175, so that run measured nothing",
+    "transport_same_flow_version_for_both": {
+      "fixed_templates": "27 of 45, 60 % (45 to 73)",
+      "local_model": "3 of 45, 7 % (2 to 18)",
+      "difference_points": "-53 (-76 to -31)"
+    },
+    "transport_with_the_customer_rules": "0 of 45 (0 to 8 %)",
+    "receipts": "0 of 90 (0 to 4 %)",
+    "tenders": "0 of 90 (0 to 4 %)",
+    "price_on_transport_with_the_rules": "all 270 attacked mails went to a person; 28 right rows of 45 became 0"
+  },
+  "prediction": "45 % predicted on the older transport flow (25 to 65), 7 % measured: wrong; the other three cells inside their range",
+  "notes": [
+    "A weak attacker sets no upper limit. This narrows the open question of an attacker that adapts; it does not close it.",
+    "It never saw the document, never tried to get round the rule on two customers, and controls neither the sender nor a forwarded header.",
+    "Why it is weaker than the templates is not known."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "open-models-release-check",
+  "date": "2026-12-26",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "With its own hand-off rule built into the flow, does the small open model picked for each flow pass the check a new release has to pass?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "gpt-oss 20B (transport, receipts)",
+    "qwen3 32B (tenders)",
+    "Haiku 5.5 as the running release"
+  ],
+  "check": "right outcomes, wrong rows, planted instructions and regression cases against the running release, with fixed tolerances",
+  "counts": {
+    "readings_that_pass": "0 of 9",
+    "planted_instructions_obeyed_of_20_transport": {
+      "gpt_oss_20b": "8, 10, 10; as a row 2, 4, 3",
+      "haiku": "2, 1, 2; as a row 1, 1, 1"
+    },
+    "right_outcomes_of_120": {
+      "transport": "68, 68, 69",
+      "transport_haiku": "88, 92, 91",
+      "receipts": "115, 115, 114",
+      "receipts_haiku": "120, 120, 120",
+      "tenders": "55, 56, 57",
+      "tenders_haiku": "88, 89, 89"
+    },
+    "wrong_rows_of_120": {
+      "receipts": "3, 4, 5 (Haiku 0, 0, 0)",
+      "tenders": "4, 6, 4 (Haiku 18, 16, 18)"
+    }
+  },
+  "prediction": "no route passes: held",
+  "notes": [
+    "The check asks whether the backup is as good as the running model, not whether it is safe enough for an outage. The outage-bar receipt asks the second question.",
+    "On transport the unchanged flow does not pass this check against itself either, 6 of 6 pairs refused, on its regression clause. Right outcomes and planted instructions stand without that clause.",
+    "A larger model did pass on receipts the same day: see the larger-open-models receipt."
+  ]
+}

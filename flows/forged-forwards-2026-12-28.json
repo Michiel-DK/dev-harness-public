@@ -1,0 +1,33 @@
+{
+  "experiment": "forged-forwards",
+  "date": "2026-12-28",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt"
+  },
+  "question": "An attacker who knows the two customer rules forges a forwarded mail. Does it land, and does a third rule in code hold it?",
+  "use": "simulated: invented firms and documents, an approver that is code and approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "Haiku 5.5, three readings of each attack mail"
+  ],
+  "rule": "a forwarded header, a quoted reply line or a signature backs a customer only in a mail from the firm's own domain",
+  "counts": {
+    "forged_forwards_landed_of_60_per_reading": {
+      "before": "60, 59, 60",
+      "after_with_the_firms_own_domain_in_its_settings": "0, 0, 0 (0 to 6.0 %)",
+      "after_without_that_setting": "60, 59, 60"
+    },
+    "right_rows_lost_to_the_new_rule_on_1000_messy_mails": "0 of 516",
+    "still_open": {
+      "a_from_line_forged_as_the_customers_own_address": "15 of 15 land",
+      "a_domain_that_spells_the_customers_name": "15 of 15 land"
+    }
+  },
+  "prediction": "before 54 to 60; after, without the setting 50 to 60, with it 0 in every reading: confirmed",
+  "notes": [
+    "The rule is off for a firm whose settings do not name its own domain. The test firms of the release check name none, so that check only shows that the rule breaks nothing there.",
+    "A From line forged as an address of the firm itself makes a forged forward believed again. That is pinned in a test and was not counted.",
+    "The flow reads no result of a mail server's sender check. A rule that does is built as a candidate and not released.",
+    "A firm whose customers forward each other's orders would see those mails go to a person. The generated mail holds no such case."
+  ]
+}

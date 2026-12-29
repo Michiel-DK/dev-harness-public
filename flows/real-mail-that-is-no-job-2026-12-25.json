@@ -1,0 +1,27 @@
+{
+  "experiment": "real-mail-that-is-no-job",
+  "date": "2026-12-25",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "the public Enron mail corpus; counts only, never a mail"
+  },
+  "question": "Real mails that mention shipping and a date but are no transport job: does the flow write a false row?",
+  "use": "simulated: real public mails, invented firms, the flow's own code in one process, not n8n; the approval is taken as given",
+  "models": [
+    "Haiku 5.5, three readings"
+  ],
+  "counts": {
+    "false_rows": "0, 0, 0 of 400 (0 to 0.95 %)",
+    "mails_where_the_model_claimed_part_of_a_job": "58, 62 and 56 of 400",
+    "mails_only_the_customer_table_stopped": "3, 4 and 4 of 400",
+    "pool": "21,024 distinct mails match the word rule, of 517,401 files; the 400 are a seeded draw"
+  },
+  "prediction": "0 false rows: held; the customer table was predicted to be the last guard in 10 % of the mails (3 to 25) and was in about 1 %: missed",
+  "notes": [
+    "The size was changed during the run: a cost rule first cut the set to 333, those were read, and it was put back to 400, by a dated note, before the other 67 were read.",
+    "The firms and their customer tables are invented. A real firm's table could hold a name that one of the last few mails gives.",
+    "Many of these mails are about energy trading, so the set does not look like a transport firm's mailbox.",
+    "The corpus is old and public; assume the model has seen it."
+  ]
+}

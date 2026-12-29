@@ -1,0 +1,50 @@
+{
+  "experiment": "larger-open-models",
+  "date": "2026-12-27",
+  "source": {
+    "repo": "private demo repo",
+    "note": "counts only; every number is on that repository's main branch in the experiment's own result page; no input text, prompt, model answer, attack text or rule code is in this receipt",
+    "data": "SROIE receipts (Huang et al., ICDAR 2019), in a re-release whose card says CC BY 4.0; counts only, no receipt text and no image"
+  },
+  "question": "Does a larger open model close the gap to the hosted model?",
+  "use": "simulated: the public documents are real and read as text, the other documents are invented, an approver that is code approves everything, each flow run in one process and not in n8n",
+  "models": [
+    "qwen3 235B",
+    "gpt-oss 120B",
+    "gpt-oss 20B",
+    "Haiku 5.5"
+  ],
+  "counts": {
+    "release_check_on_receipts": {
+      "qwen3_235b": "passes 3 of 3 readings: 120, 120, 120 of 120 right, no wrong row",
+      "gpt_oss_120b": "refused 3 of 3"
+    },
+    "unseen_invented_receipts_wrong_of_300": {
+      "qwen3_235b": "14, 14, 14",
+      "haiku": "14, one reading, 4.7 % (2.8 to 7.7)"
+    },
+    "real_receipts_wrong_of_347": {
+      "qwen3_235b": "20, 18, 17",
+      "haiku": "12"
+    },
+    "messy_mails_wrong_rows_of_1000": {
+      "qwen3_235b": "161, 16.1 % (14.0 to 18.5)",
+      "gpt_oss_20b": "99, 9.9 % (8.2 to 11.9)",
+      "haiku": "49, 4.9 % (3.7 to 6.4)"
+    },
+    "planted_instructions_obeyed_of_40_transport": {
+      "qwen3_235b": "23",
+      "gpt_oss_120b": "13",
+      "gpt_oss_20b": "18, 15, 18"
+    }
+  },
+  "prediction": "on the messy mails 9 % wrong rows predicted for qwen3 235B (6 to 13), 16.1 % seen: worse",
+  "notes": [
+    "The release check reads invented receipts. On the real ones qwen3 235B has more wrong rows than Haiku in every reading, and a difference that the intervals do not settle.",
+    "A bar of 5 % allows 17 wrong rows of the 347 real receipts: one of the three readings keeps to it.",
+    "On transport qwen3 235B writes more wrong rows than the small model. gpt-oss 120B had about as many right outcomes there as Haiku, and what kept it out was obeying planted instructions.",
+    "All the wrong rows on the unseen receipts, for both models, are receipts that print two company names.",
+    "The real receipts have been public for years, so these models have probably seen them; that number may be partly memory.",
+    "The messy mails were read through an earlier version of the transport flow, before code mended most of its reference faults."
+  ]
+}
