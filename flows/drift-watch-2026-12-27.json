@@ -1,0 +1,215 @@
+{
+  "experiment": "05-drift-watch",
+  "read": "2026-12-27",
+  "interim": false,
+  "note": "first four-week block (nights 2026-11-12 to 2026-12-09) is final; the second block is partial (nights to 2026-12-27); weeks start Monday; nights with no run are not listed as zeros, and some comparisons span several days; on 2026-12-27 the hosted arm was run twice, the first attempt having stopped on an unfinished answer (output cap), and the second attempt is counted",
+  "source": {
+    "repo": "private",
+    "sha": "13b8bd06"
+  },
+  "cases": 79,
+  "models": {
+    "hosted": "claude-haiku-5-5",
+    "local": "gemma4-e2b-ctx16k"
+  },
+  "blocks": {
+    "first": {
+      "final": true,
+      "hosted": {
+        "comparisons": 16,
+        "flips_up": 82,
+        "flips_down": 83,
+        "flips_with_stamp_change": 0,
+        "nights_run": 17,
+        "nights_in_pass_band_55_59": 11,
+        "pass_min": 51,
+        "pass_max": 62
+      },
+      "local": {
+        "comparisons": 17,
+        "flips_up": 0,
+        "flips_down": 0,
+        "nights_run": 18,
+        "pass_min": 56,
+        "pass_max": 56
+      }
+    },
+    "second": {
+      "final": false,
+      "hosted": {
+        "comparisons": 9,
+        "flips_up": 49,
+        "flips_down": 58,
+        "flips_with_stamp_change": 0,
+        "nights_run": 9,
+        "nights_in_pass_band_55_59": 4,
+        "pass_min": 50,
+        "pass_max": 59
+      },
+      "local": {
+        "comparisons": 9,
+        "flips_up": 0,
+        "flips_down": 0,
+        "nights_run": 9,
+        "pass_min": 56,
+        "pass_max": 56
+      }
+    }
+  },
+  "weeks": {
+    "2026-11-09": {
+      "hosted": {
+        "nights_run": 0,
+        "nights_skipped": 0,
+        "nights_baseline": 1,
+        "compared": 0,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 0,
+        "nights_skipped": 0,
+        "nights_baseline": 1,
+        "compared": 0,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-11-16": {
+      "hosted": {
+        "nights_run": 6,
+        "nights_skipped": 1,
+        "nights_baseline": 0,
+        "compared": 474,
+        "flips_up": 28,
+        "flips_down": 35,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 7,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 553,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-11-23": {
+      "hosted": {
+        "nights_run": 5,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 395,
+        "flips_up": 27,
+        "flips_down": 22,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 5,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 395,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-11-30": {
+      "hosted": {
+        "nights_run": 4,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 316,
+        "flips_up": 21,
+        "flips_down": 24,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 4,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 316,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-12-07": {
+      "hosted": {
+        "nights_run": 4,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 316,
+        "flips_up": 21,
+        "flips_down": 20,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 4,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 316,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-12-14": {
+      "hosted": {
+        "nights_run": 3,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 237,
+        "flips_up": 17,
+        "flips_down": 17,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 3,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 237,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    },
+    "2026-12-21": {
+      "hosted": {
+        "nights_run": 3,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 237,
+        "flips_up": 17,
+        "flips_down": 23,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      },
+      "local": {
+        "nights_run": 3,
+        "nights_skipped": 0,
+        "nights_baseline": 0,
+        "compared": 237,
+        "flips_up": 0,
+        "flips_down": 0,
+        "flips_with_stamp_change": 0,
+        "stamp_changes": 0
+      }
+    }
+  }
+}
