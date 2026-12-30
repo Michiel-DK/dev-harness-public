@@ -13,7 +13,7 @@ private repo names appear on this page or in the files it is drawn from, by cons
 The `flows/` folder is separate: its result files are added by hand, not by this page's writer, and some of them name the private repo their numbers come from.
 The score below is a health check of the setup, not a grade of the work.
 
-Generated 2026-12-29 · 24 weeks since the harness went live (2026-07-20) · 1,910 merges · 22.26B tokens · $17,617 priced.
+Generated 2026-12-30 · 24 weeks since the harness went live (2026-07-20) · 1,934 merges · 22.66B tokens · $18,000 priced.
 The interactive page (`index.html`) carries the same data with hover and table views. `node verify.js` re-derives every headline number below from `history.json`.
 
 ## What runs, and what each stage writes down
@@ -35,13 +35,13 @@ Loop 2 · the harness measuring itself (nightly + Monday)
 
 | | last 4 weeks | prior 4 | all weeks since live |
 |---|---:|---:|---:|
-| credited merges (code-class + green CI at merge time) | **362** of 415 merged | 368 of 472 | 1331 of 1910 |
+| credited merges (code-class + green CI at merge time) | **362** of 415 merged | 368 of 472 | 1353 of 1934 |
 | CI green at merge | 100% | 98% | 97% |
 | merged on red CI | 0 | 8 | 61 |
-| rejected / superseded | 22 / 0 | 89 / 1 | 130 / 17 |
-| sessions abandoned (edits, no PR) | 11% of 556 | 17% of 603 | 20% of 1608 |
-| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **256** runs · 362 code merges | 243 · 376 | 821 · 1364 |
-| refuter kill rate (verify gate) | 22% of 931 verdicts | 15% of 1125 | 27% of 3462 |
+| rejected / superseded | 22 / 0 | 89 / 1 | 132 / 17 |
+| sessions abandoned (edits, no PR) | 11% of 556 | 17% of 603 | 20% of 1630 |
+| gated lane runs (distinct runs with ≥1 refuter verdict) vs code merges | **256** runs · 362 code merges | 243 · 376 | 823 · 1386 |
+| refuter kill rate (verify gate) | 22% of 931 verdicts | 15% of 1125 | 27% of 3472 |
 | reverted after merge (of which credited) | 0 (0) | 0 (0) | 0 (0) (1 earlier week: n/a) |
 | fix-forward candidates (weak link) | 0 | 5 | 28 (1 earlier week: n/a) |
 
@@ -49,7 +49,7 @@ The two windows are not the same population: the session roster grew on 2026-10-
 
 **Predictions on the harness itself.** Every behavioural change ships with a pre-registered prediction and a review date. **78 grades so far over 64 stubs: 24 pass · 23 partial · 9 fail · 22 ungradeable.** 0 stubs are open with a date and 8 wait on an event, out of 94 stubs in all; the groups overlap, because a graded stub can be re-armed with a new date, and closed or parked stubs are in none.
 
-**Claims re-measured after merge.** Each number or test claim in the text of a merged pull request is re-run at the merge commit; one that does not reproduce counts as wrong. *Gated* = built through the lane, *plain* = not. Week of 2026-12-21: gated 51 wrong of 1325 claims in 107 PRs · plain 1 wrong of 253 claims in 25 PRs. One-off audit 2026-11-09 (plain arm, one repo): 4 wrong of 75.
+**Claims re-measured after merge.** Each number or test claim in the text of a merged pull request is re-run at the merge commit; one that does not reproduce counts as wrong. *Gated* = built on a lane branch, or matched to a gate verdict, mostly by repo and day only; *plain* = the rest. Week of 2026-12-21: gated 51 wrong of 1325 claims in 107 PRs · plain 1 wrong of 253 claims in 25 PRs. The two groups can not be compared: a pull request can count as gated without going through the gate itself, and a number that was true when written but out of date by the merge can still count as wrong. One-off audit 2026-11-09 (plain arm, one repo): 4 wrong of 75.
 
 ## Same task, built twice: with the gate and without
 
@@ -84,7 +84,7 @@ Dashed marks are changes to the instrument — a drop at a mark is a correction,
 - ▲2 2026-10-20 — skill validator fixed (#82) — skillsValid 66 → 91
 - ▲3 2026-10-28 — drift measured over real consumers (S-166, #85) — 100-on-nothing becomes 0-of-7
 
-Latest 2026-12-29: **77/100 B** — skillsValid 65 (w25) · triggersRouting 98 (w25) · reposInSync 63 (w20) · selfTested 87 (w15) · proseBudget 63 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
+Latest 2026-12-30: **77/100 B** — skillsValid 65 (w25) · triggersRouting 98 (w25) · reposInSync 63 (w20) · selfTested 87 (w15) · proseBudget 63 (w10) · mcpSurface not measured (w15). Inactive dimensions are renormalised out and shown as "not measured", never scored full.
 
 ## Cost per credited merge
 
@@ -105,7 +105,7 @@ Latest 2026-12-29: **77/100 B** — skillsValid 65 (w25) · triggersRouting 98 (
 | 2026-12-14 | $1,282 | 62 | $21 | 240 / 240 | 1.93B | 97% |
 | 2026-12-21 | $2,506 | 97 | $26 | 325 / 326 | 2.95B | 96% |
 
-12 complete weeks with token rows: $16,809 over 1015 credited merges, **$17 each**. The priced total in the header ($17,617) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
+12 complete weeks with token rows: $16,809 over 1015 credited merges, **$17 each**. The priced total in the header ($18,000) also includes the current, incomplete week. Dollars come from the CLI's own cost line; sessions without one are counted but not priced.
 
 ## Cost per scheduler queue
 
@@ -134,7 +134,7 @@ scheduled loops and waits, the verify-gate agent, other agents (reviewers, explo
 ## Definitions
 
 - **merge** — a pull request merged on GitHub in one of the repos the harness is mounted in. The build lane opens it and stops; after CI the main loop or the developer merges it, always under the developer's own account, so the page cannot tell the two apart. Most are opened by the lane, which is why a week can hold a hundred.
-- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 197 of 1910 in this file.
+- **credited merge** — a merge that is code-class (by its changed paths, branch prefix as fallback) and whose CI was green at merge time. Merges older than the path data carry no class and count as neither code nor docs: 197 of 1934 in this file.
 - **merged on red CI** — merged while CI was failing. Whoever merged it, the gate was not green.
 - **gate coverage** — review and refuter rows exist only for changes built through the lane workflow. A merge from a plain session has none, so a week can show credited merges with zero verdicts; "credited" does not require a verdict. That is a gap in the definition, kept visible rather than papered over.
 - **session** — one interactive or lane session in a roster of repos, mined from the CLI's own transcripts; **token session** — any session with token usage, mined from every project directory including workflow worktrees. The second set is larger; the two are not the same population.

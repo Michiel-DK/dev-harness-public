@@ -279,7 +279,7 @@
     const arm = (label, a) => (!a || !a.prs ? `${label} n/a (0 PRs)` : `${label} ${nv(a.mismatches)} wrong of ${nv(a.claims)} claims in ${a.prs} PRs`);
     const wk = (H.claims.weekly || []).slice(-1)[0];
     $('replay').style.display = '';
-    $('claims-note').textContent = 'Claims re-measured after merge: ' + (wk ? `week of ${wk.week}: ${arm('gated', wk.arms.gated)} · ${arm('plain', wk.arms.plain)}.` : 'weekly re-run n/a (not run yet).')
+    $('claims-note').textContent = 'Claims re-measured after merge: ' + (wk ? `week of ${wk.week}: ${arm('gated', wk.arms.gated)} · ${arm('plain', wk.arms.plain)}. Gated = built on a lane branch, or matched to a gate verdict, mostly by repo and day only; plain = the rest. The two groups can not be compared: a pull request can count as gated without going through the gate itself, and a number that was true when written but out of date by the merge can still count as wrong.` : 'weekly re-run n/a (not run yet).')
       + (H.claims.audit ? ` One-off audit ${H.claims.audit.date} (${H.claims.audit.arm} arm, one repo): ${nv(H.claims.audit.mismatches)} wrong of ${nv(H.claims.audit.claims)}.` : '');
   }
   if (H.predictions) {

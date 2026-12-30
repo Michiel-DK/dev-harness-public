@@ -69,7 +69,7 @@ if (H.replay && H.replay.cells && H.replay.cells.length) {
 if (H.claims && ((H.claims.weekly || []).length || H.claims.audit)) {
   const arm = (label, a) => (!a || !a.prs ? `${label} n/a (0 PRs)` : `${label} ${a.mismatches} of ${a.claims} in ${a.prs} PRs`);
   console.log('');
-  console.log('CLAIMS RE-MEASURED (wrong of claims, per arm)');
+  console.log('CLAIMS RE-MEASURED (wrong of claims, per arm; the arms can not be compared)');
   for (const w of (H.claims.weekly || [])) console.log(`  ${w.week}  ${arm('gated', w.arms.gated)}  |  ${arm('plain', w.arms.plain)}`);
   if (!(H.claims.weekly || []).length) console.log('  weekly re-run: n/a (not run yet)');
   if (H.claims.audit) console.log(`  one-off audit ${H.claims.audit.date} (${H.claims.audit.arm}): ${H.claims.audit.mismatches} of ${H.claims.audit.claims}`);
